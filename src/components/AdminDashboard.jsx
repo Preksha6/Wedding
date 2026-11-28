@@ -157,26 +157,27 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="relative w-full max-w-5xl bg-[#2A0A10] border-2 border-[#C6A15B] rounded-3xl shadow-2xl p-6 sm:p-8 text-[#FFF4E5] max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+      <div className="relative w-full max-w-5xl bg-[#2A0A10] border-2 border-[#C6A15B] rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-8 text-[#FFF4E5] max-h-[94dvh] sm:max-h-[90vh] flex flex-col my-auto">
         {/* Modal Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#FFF4E5] transition-colors"
+          className="absolute top-3.5 sm:top-5 right-3.5 sm:right-5 p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#FFF4E5] transition-colors z-30"
+          title="Close Admin Portal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* AUTHENTICATION GATE */}
         {!isAuthenticated ? (
-          <div className="py-12 px-4 max-w-md mx-auto text-center my-auto">
-            <div className="w-16 h-16 mx-auto rounded-full bg-[#C6A15B]/20 border border-[#C6A15B] flex items-center justify-center mb-4 text-[#F5D77F]">
-              <Lock className="w-8 h-8" />
+          <div className="py-8 sm:py-12 px-2 sm:px-4 max-w-md mx-auto text-center my-auto">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-[#C6A15B]/20 border border-[#C6A15B] flex items-center justify-center mb-3 sm:mb-4 text-[#F5D77F]">
+              <Lock className="w-7 h-7 sm:w-8 sm:h-8" />
             </div>
-            <h3 className="text-2xl font-serif font-bold text-[#FFFDF9]">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#FFFDF9]">
               Family Admin Access
             </h3>
-            <p className="text-xs font-serif text-[#E9B8AD] mt-1 mb-6">
+            <p className="text-xs font-serif text-[#E9B8AD] mt-1 mb-5 sm:mb-6">
               Enter the family secret passcode to view and manage guest RSVP responses.
             </p>
 
@@ -209,29 +210,29 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
           </div>
         ) : (
           /* AUTHENTICATED DASHBOARD */
-          <div className="flex-1 flex flex-col overflow-hidden">
+          <div className="flex-1 flex flex-col overflow-y-auto sm:overflow-hidden pr-0.5">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#C6A15B]/30">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 sm:pb-6 border-b border-[#C6A15B]/30">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-serif uppercase tracking-widest text-[#F5D77F] font-bold">
+                  <span className="text-[10px] sm:text-xs font-serif uppercase tracking-widest text-[#F5D77F] font-bold">
                     पारिवारिक प्रबंधन • FAMILY PORTAL
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-950/80 border border-emerald-500/60 text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono bg-emerald-950/80 border border-emerald-500/60 text-emerald-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Google Sheets Live</span>
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
+                <h3 className="text-lg sm:text-2xl font-serif font-bold text-white">
                   Sakshi & Amol • Wedding RSVP Roster
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={handleOpenSheet}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/70 text-xs font-serif text-emerald-300 flex items-center gap-1.5 transition-all shadow-md hover:brightness-110 cursor-pointer"
+                  className="flex-1 sm:flex-initial px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/70 text-[11px] sm:text-xs font-serif text-emerald-300 flex items-center justify-center gap-1.5 transition-all shadow-md hover:brightness-110 cursor-pointer"
                   title="Open live Google Spreadsheet in new tab"
                 >
                   <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
@@ -240,7 +241,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
                 <button
                   onClick={loadData}
-                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#C6A15B]/40 text-xs font-serif flex items-center gap-1.5 text-[#F5D77F] transition-colors"
+                  className="flex-1 sm:flex-initial px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#C6A15B]/40 text-[11px] sm:text-xs font-serif flex items-center justify-center gap-1.5 text-[#F5D77F] transition-colors"
                   title="Refresh live data from Google Sheets"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -249,7 +250,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
                 <button
                   onClick={handleExportCSV}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C6A15B] to-[#9E7A36] text-[#2A0A10] text-xs font-serif font-bold flex items-center gap-2 shadow-md hover:brightness-110 transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-[#C6A15B] to-[#9E7A36] text-[#2A0A10] text-[11px] sm:text-xs font-serif font-bold flex items-center justify-center gap-1.5 sm:gap-2 shadow-md hover:brightness-110 transition-all cursor-pointer"
                   title="Download CSV spreadsheet of guest responses"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -266,31 +267,31 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
               </div>
             )}
 
-            {/* KPI STATS CARDS */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
-              <div className="p-4 rounded-2xl bg-black/40 border border-[#C6A15B]/40">
-                <span className="text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Total RSVPs</span>
-                <p className="text-2xl font-serif font-bold text-white mt-1">{totalCount}</p>
+            {/* KPI STATS CARDS (Compact & Responsive on Mobile) */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 my-3 sm:my-5">
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-black/40 border border-[#C6A15B]/40">
+                <span className="text-[9px] sm:text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Total RSVPs</span>
+                <p className="text-lg sm:text-2xl font-serif font-bold text-white mt-0.5 sm:mt-1">{totalCount}</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-black/40 border border-[#C6A15B]/40">
-                <span className="text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Confirmed Headcount</span>
-                <p className="text-2xl font-serif font-bold text-[#F5D77F] mt-1">{totalHeadcount} Guests</p>
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-black/40 border border-[#C6A15B]/40">
+                <span className="text-[9px] sm:text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Confirmed Headcount</span>
+                <p className="text-lg sm:text-2xl font-serif font-bold text-[#F5D77F] mt-0.5 sm:mt-1">{totalHeadcount} Guests</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-black/40 border border-[#C6A15B]/40">
-                <span className="text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Joyfully Accepted</span>
-                <p className="text-2xl font-serif font-bold text-emerald-400 mt-1">{acceptedList.length}</p>
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-black/40 border border-[#C6A15B]/40">
+                <span className="text-[9px] sm:text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Joyfully Accepted</span>
+                <p className="text-lg sm:text-2xl font-serif font-bold text-emerald-400 mt-0.5 sm:mt-1">{acceptedList.length}</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-black/40 border border-[#C6A15B]/40">
-                <span className="text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Declined With Love</span>
-                <p className="text-2xl font-serif font-bold text-rose-400 mt-1">{declinedList.length}</p>
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-black/40 border border-[#C6A15B]/40">
+                <span className="text-[9px] sm:text-[10px] font-serif uppercase tracking-widest text-[#C6A15B]">Declined With Love</span>
+                <p className="text-lg sm:text-2xl font-serif font-bold text-rose-400 mt-0.5 sm:mt-1">{declinedList.length}</p>
               </div>
             </div>
 
             {/* SEARCH & CEREMONY FILTER BAR */}
-            <div className="flex flex-col sm:flex-row gap-3 mb-4">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mb-3 sm:mb-4">
               <div className="relative flex-1">
                 <Search className="w-4 h-4 text-[#C6A15B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -298,7 +299,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                   placeholder="Search by guest name or phone number..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/40 border border-[#C6A15B]/40 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#F5D77F]"
+                  className="w-full pl-10 pr-4 py-2 sm:py-2.5 rounded-xl bg-black/40 border border-[#C6A15B]/40 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#F5D77F]"
                 />
               </div>
 
@@ -307,7 +308,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                 <select
                   value={selectedCeremony}
                   onChange={(e) => setSelectedCeremony(e.target.value)}
-                  className="px-3 py-2.5 rounded-xl bg-black/50 border border-[#C6A15B]/40 text-xs text-white focus:outline-none focus:border-[#F5D77F]"
+                  className="w-full sm:w-auto px-3 py-2 sm:py-2.5 rounded-xl bg-black/50 border border-[#C6A15B]/40 text-xs text-white focus:outline-none focus:border-[#F5D77F]"
                 >
                   <option value="all">All Ceremonies</option>
                   {WEDDING_DATA.ceremonies.map((c) => (
@@ -319,88 +320,158 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
               </div>
             </div>
 
-            {/* GUEST RESPONSES TABLE */}
-            <div className="flex-1 overflow-y-auto rounded-2xl border border-[#C6A15B]/40 bg-black/30">
-              <table className="w-full text-left text-xs font-serif">
-                <thead className="bg-[#1E050A] text-[#F5D77F] uppercase tracking-wider sticky top-0 border-b border-[#C6A15B]/30">
-                  <tr>
-                    <th className="py-3 px-4">Guest Name</th>
-                    <th className="py-3 px-3">Contact</th>
-                    <th className="py-3 px-3">Status</th>
-                    <th className="py-3 px-3">Attendees</th>
-                    <th className="py-3 px-4">Ceremonies</th>
-                    <th className="py-3 px-4">Blessings Note</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/10 text-white/90">
-                  {totalCount === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="py-12 text-center">
-                        <div className="w-12 h-12 mx-auto rounded-full bg-emerald-950/60 border border-emerald-500/50 flex items-center justify-center text-emerald-300 mb-2">
-                          <CheckCircle className="w-6 h-6" />
-                        </div>
-                        <p className="font-serif text-sm font-bold text-white">Google Sheet Connected & Ready</p>
-                        <p className="text-xs font-serif text-[#E9B8AD] mt-1 max-w-sm mx-auto">
-                          Your spreadsheet is connected. No responses have been submitted to your Google Sheet yet. Once guests fill out the RSVP form, their submissions will sync here automatically!
-                        </p>
-                        <button
-                          type="button"
-                          onClick={handleOpenSheet}
-                          className="mt-4 px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/70 text-xs font-serif text-emerald-300 inline-flex items-center gap-1.5 transition-all shadow-md hover:brightness-110 cursor-pointer"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Open Live Google Sheet</span>
-                        </button>
-                      </td>
-                    </tr>
-                  ) : filteredResponses.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="py-8 text-center text-gray-400 italic">
-                        No guest responses match the selected filters.
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredResponses.map((item) => {
+            {/* GUEST RESPONSES VIEW (DESKTOP TABLE + MOBILE CARDS) */}
+            <div className="flex-1 overflow-y-auto rounded-xl sm:rounded-2xl border border-[#C6A15B]/40 bg-black/30 p-2 sm:p-0 min-h-[160px]">
+              {totalCount === 0 ? (
+                <div className="py-8 sm:py-12 px-4 text-center">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-emerald-950/60 border border-emerald-500/50 flex items-center justify-center text-emerald-300 mb-2">
+                    <CheckCircle className="w-6 h-6" />
+                  </div>
+                  <p className="font-serif text-sm font-bold text-white">Google Sheet Connected & Ready</p>
+                  <p className="text-xs font-serif text-[#E9B8AD] mt-1 max-w-sm mx-auto">
+                    Your spreadsheet is connected. No responses have been submitted to your Google Sheet yet. Once guests fill out the RSVP form, their submissions will sync here automatically!
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleOpenSheet}
+                    className="mt-4 px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/70 text-xs font-serif text-emerald-300 inline-flex items-center gap-1.5 transition-all shadow-md hover:brightness-110 cursor-pointer"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open Live Google Sheet</span>
+                  </button>
+                </div>
+              ) : filteredResponses.length === 0 ? (
+                <div className="py-8 text-center text-gray-400 italic text-xs font-serif">
+                  No guest responses match the selected filters.
+                </div>
+              ) : (
+                <>
+                  {/* MOBILE VIEW (< 768px): BEAUTIFUL SCROLLABLE GUEST CARDS */}
+                  <div className="block md:hidden space-y-2.5">
+                    {filteredResponses.map((item) => {
                       const isAccepted = item.attending === 'accepted';
                       const ceremoniesList = item.ceremonies || [];
+                      const guestName = item.fullName || item.full_name || 'Guest';
+                      const guestCount = isAccepted ? (item.guestCount ?? item.guest_count ?? 1) : 0;
 
                       return (
-                        <tr key={item.id} className="hover:bg-white/5 transition-colors">
-                          <td className="py-3 px-4 font-bold text-white">
-                            {item.fullName || item.full_name}
-                          </td>
-                          <td className="py-3 px-3 font-mono text-[11px] text-[#E9B8AD]">
-                            {item.mobile}
-                          </td>
-                          <td className="py-3 px-3">
-                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                              isAccepted ? 'bg-emerald-950 text-emerald-300 border border-emerald-600' : 'bg-red-950 text-rose-300 border border-rose-600'
-                            }`}>
-                              {isAccepted ? <CheckCircle className="w-2.5 h-2.5" /> : <XCircle className="w-2.5 h-2.5" />}
-                              <span>{isAccepted ? 'Accepted' : 'Declined'}</span>
-                            </span>
-                          </td>
-                          <td className="py-3 px-3 font-bold text-center">
-                            {isAccepted ? (item.guestCount ?? item.guest_count ?? 1) : 0}
-                          </td>
-                          <td className="py-3 px-4">
-                            <div className="flex flex-wrap gap-1 max-w-xs">
-                              {ceremoniesList.map((cId) => (
-                                <span key={cId} className="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-[#F5D77F]">
-                                  {cId}
-                                </span>
-                              ))}
+                        <div 
+                          key={item.id || item.mobile || Math.random()} 
+                          className="p-3.5 rounded-xl bg-black/60 border border-[#C6A15B]/40 text-left space-y-2 shadow-sm"
+                        >
+                          {/* Name & Attendance Status */}
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <h4 className="font-serif font-bold text-sm text-white leading-tight">
+                                {guestName}
+                              </h4>
+                              {item.mobile && (
+                                <a 
+                                  href={`tel:${String(item.mobile).replace(/\s+/g, '')}`} 
+                                  className="text-[11px] font-mono text-[#F5D77F]/90 hover:underline inline-block mt-0.5"
+                                >
+                                  📞 {item.mobile}
+                                </a>
+                              )}
                             </div>
-                          </td>
-                          <td className="py-3 px-4 text-[11px] italic text-[#FFF4E5]/80 max-w-xs truncate">
-                            {item.blessings || '—'}
-                          </td>
-                        </tr>
+                            
+                            <div className="shrink-0">
+                              <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                isAccepted ? 'bg-emerald-950 text-emerald-300 border border-emerald-600' : 'bg-red-950 text-rose-300 border border-rose-600'
+                              }`}>
+                                {isAccepted ? <CheckCircle className="w-2.5 h-2.5" /> : <XCircle className="w-2.5 h-2.5" />}
+                                <span>{isAccepted ? `${guestCount} ${guestCount === 1 ? 'Guest' : 'Guests'}` : 'Declined'}</span>
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Ceremonies Attending */}
+                          {isAccepted && ceremoniesList.length > 0 && (
+                            <div className="pt-1.5 border-t border-white/10">
+                              <span className="text-[10px] uppercase font-serif text-[#C6A15B] block mb-1">
+                                Ceremonies Attending:
+                              </span>
+                              <div className="flex flex-wrap gap-1">
+                                {ceremoniesList.map((cId) => (
+                                  <span key={cId} className="px-2 py-0.5 rounded bg-[#C6A15B]/20 text-[10px] font-serif text-[#F5D77F] border border-[#C6A15B]/30 capitalize">
+                                    {cId}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Blessings Note */}
+                          {item.blessings && (
+                            <div className="pt-1.5 border-t border-white/10 text-[11px] font-serif italic text-[#FFF4E5]/80">
+                              <span className="text-[10px] uppercase text-[#C6A15B] not-italic block mb-0.5">
+                                Blessings:
+                              </span>
+                              “{item.blessings}”
+                            </div>
+                          )}
+                        </div>
                       );
-                    })
-                  )}
-                </tbody>
-              </table>
+                    })}
+                  </div>
+
+                  {/* DESKTOP VIEW (>= 768px): FULL SPREADSHEET TABLE */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-left text-xs font-serif">
+                      <thead className="bg-[#1E050A] text-[#F5D77F] uppercase tracking-wider sticky top-0 border-b border-[#C6A15B]/30">
+                        <tr>
+                          <th className="py-3 px-4">Guest Name</th>
+                          <th className="py-3 px-3">Contact</th>
+                          <th className="py-3 px-3">Status</th>
+                          <th className="py-3 px-3">Attendees</th>
+                          <th className="py-3 px-4">Ceremonies</th>
+                          <th className="py-3 px-4">Blessings Note</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/10 text-white/90">
+                        {filteredResponses.map((item) => {
+                          const isAccepted = item.attending === 'accepted';
+                          const ceremoniesList = item.ceremonies || [];
+
+                          return (
+                            <tr key={item.id} className="hover:bg-white/5 transition-colors">
+                              <td className="py-3 px-4 font-bold text-white">
+                                {item.fullName || item.full_name}
+                              </td>
+                              <td className="py-3 px-3 font-mono text-[11px] text-[#E9B8AD]">
+                                {item.mobile}
+                              </td>
+                              <td className="py-3 px-3">
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                  isAccepted ? 'bg-emerald-950 text-emerald-300 border border-emerald-600' : 'bg-red-950 text-rose-300 border border-rose-600'
+                                }`}>
+                                  {isAccepted ? <CheckCircle className="w-2.5 h-2.5" /> : <XCircle className="w-2.5 h-2.5" />}
+                                  <span>{isAccepted ? 'Accepted' : 'Declined'}</span>
+                                </span>
+                              </td>
+                              <td className="py-3 px-3 font-bold text-center">
+                                {isAccepted ? (item.guestCount ?? item.guest_count ?? 1) : 0}
+                              </td>
+                              <td className="py-3 px-4">
+                                <div className="flex flex-wrap gap-1 max-w-xs">
+                                  {ceremoniesList.map((cId) => (
+                                    <span key={cId} className="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-[#F5D77F]">
+                                      {cId}
+                                    </span>
+                                  ))}
+                                </div>
+                              </td>
+                              <td className="py-3 px-4 text-[11px] italic text-[#FFF4E5]/80 max-w-xs truncate">
+                                {item.blessings || '—'}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Footer Summary */}
