@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Custom Royal Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFF4E5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C6A15B;
+    border-radius: 4px;
+    border: 2px solid #FFF4E5;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #741C27;
+  }
+}
+
+/* Gold Text Gradient & Shimmer */
+.gold-text {
+  background: linear-gradient(135deg, #FFF0BD 0%, #D8B26E 25%, #C6A15B 50%, #E7C98A 75%, #A17B34 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #C6A15B 0%, #FFF3D1 30%, #C6A15B 60%, #9E7A36 100%);
+  background-size: 200% 100%;
+  animation: shimmer 4s infinite linear;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Diya Flame Flicker */
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.9));
+  }
+  25% {
+    transform: scale(1.06, 1.12) rotate(2deg);
+    filter: drop-shadow(0 0 16px rgba(251, 191, 36, 1));
+  }
+  50% {
+    transform: scale(0.95, 0.98) rotate(-2deg);
+    filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.8));
+  }
+  75% {
+    transform: scale(1.03, 1.08) rotate(1deg);
+    filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.95));
+  }
+}
+
+.animate-flicker {
+  animation: flicker 2s infinite ease-in-out;
+  transform-origin: bottom center;
+}
+
+/* Bell Swing Animation */
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(6deg); }
+  75% { transform: rotate(-6deg); }
+}
+
+.animate-bell {
+  transform-origin: top center;
+  animation: bellSwing 3.5s ease-in-out infinite;
+}
+
+.animate-bell-delay {
+  transform-origin: top center;
+  animation: bellSwing 4s ease-in-out infinite 1s;
+}
+
+/* Gentle Mandala Spin */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-mandala {
+  animation: spinSlow 60s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinSlow 45s linear infinite reverse;
+}
+
+/* Royal Perspective Container for 3D Doors */
+.door-perspective {
+  perspective: 1800px;
+  perspective-origin: center center;
+}
+
+.door-left-transform {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+
+.door-right-transform {
+  transform-style: preserve-3d;
+  transform-origin: right center;
+}
+
+/* Royal Pattern Overlays */
+.bg-jaali {
+  background-color: transparent;
+  background-image: radial-gradient(rgba(198, 161, 91, 0.18) 1px, transparent 1px), radial-gradient(rgba(198, 161, 91, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.bg-jaali-dark {
+  background-color: transparent;
+  background-image: radial-gradient(rgba(244, 232, 207, 0.1) 1.5px, transparent 1.5px), radial-gradient(rgba(198, 161, 91, 0.15) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Traditional Marwari Ornamental Border */
+.ornate-border {
+  border: 2px solid #C6A15B;
+  position: relative;
+}
+.ornate-border::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  pointer-events: none;
+}
