@@ -14,24 +14,22 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
   const [selectedCeremony, setSelectedCeremony] = useState('all');
   const [downloadNotice, setDownloadNotice] = useState('');
 
-  const googleSheetViewUrl = import.meta.env.VITE_GOOGLE_SHEETS_VIEW_URL || '';
+  const DEFAULT_GOOGLE_SHEET_VIEW_URL = 'https://docs.google.com/spreadsheets/d/1itZvjeMtjEu4DInAeg3mGBTwqSR8REMTYJF6mzTgKF4/edit?usp=sharing';
+  const googleSheetViewUrl = import.meta.env.VITE_GOOGLE_SHEETS_VIEW_URL || DEFAULT_GOOGLE_SHEET_VIEW_URL;
 
   const handleOpenSheet = (e) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
-    if (!googleSheetViewUrl) {
-      alert('Google Sheet View URL is not configured. Please add VITE_GOOGLE_SHEETS_VIEW_URL to your environment variables.');
-      return;
-    }
+    const targetUrl = googleSheetViewUrl || DEFAULT_GOOGLE_SHEET_VIEW_URL;
     try {
-      const win = window.open(googleSheetViewUrl, '_blank', 'noopener,noreferrer');
+      const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
       if (!win || win.closed || typeof win.closed === 'undefined') {
-        window.location.assign(googleSheetViewUrl);
+        window.location.assign(targetUrl);
       }
     } catch (err) {
-      window.location.assign(googleSheetViewUrl);
+      window.location.assign(targetUrl);
     }
   };
 

@@ -2,7 +2,8 @@
 // SAKSHI & AMOL ROYAL MARWARI WEDDING - RSVP SERVICE (GOOGLE SHEETS BACKEND)
 // ============================================================================
 
-const googleSheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL || '';
+const DEFAULT_GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyg30VpnA2g7ouswBch5V4YaqKYoEmA3-YD4uuyRvSs-XKRN_Bbpg3WnuADHfu4V8p6Qw/exec';
+const googleSheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL || DEFAULT_GOOGLE_SHEETS_URL;
 export const isGoogleSheetsConfigured = Boolean(googleSheetsUrl);
 
 const LOCAL_STORAGE_KEY = 'sakshi_amol_wedding_rsvps';
