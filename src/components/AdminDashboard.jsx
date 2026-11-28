@@ -84,8 +84,14 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
     return ceremonies.includes(selectedCeremony);
   });
 
-  // Export to CSV Function with individual ceremony columns
-  const handleExportCSV = () => {
+  // Export to CSV Function with multi-tier resilience for desktop & mobile
+  const handleExportCSV = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    const fileName = `Sakshi_Amol_Wedding_RSVP_Roster_${new Date().toISOString().slice(0, 10)}.csv`;
     const ceremoniesList = WEDDING_DATA.ceremonies || [];
     
     // Dedicated column headers for each ceremony
@@ -136,17 +142,67 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
     // \uFEFF Byte Order Mark ensures Microsoft Excel & Google Sheets correctly decode UTF-8 characters
     const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const blobUrl = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = blobUrl;
-    link.setAttribute('download', `Sakshi_Amol_Wedding_RSVP_Roster_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    setTimeout(() => {
-      document.body.removeChild(link);
-      URL.revokeObjectURL(blobUrl);
-    }, 150);
+
+    // Google Sheets direct server-side export URL (guaranteed native download on iOS & Android)
+    const targetUrl = googleSheetViewUrl || DEFAULT_GOOGLE_SHEET_VIEW_URL;
+    const sheetIdMatch = targetUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
+    const googleCsvUrl = sheetIdMatch ? `https://docs.google.com/spreadsheets/d/${sheetIdMatch[1]}/export?format=csv` : null;
+
+    let downloadInitiated = false;
+
+    // Method 1: Client-side Blob download with extended 60-second URL retention
+    try {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.setAttribute('download', fileName);
+      link.setAttribute('target', '_blank');
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      downloadInitiated = true;
+
+      // Keep blob URL alive for 60 seconds so mobile Safari / Chrome don't abort before downloading
+      setTimeout(() => {
+        try { document.body.removeChild(link); } catch (err) {}
+        try { URL.revokeObjectURL(blobUrl); } catch (err) {}
+      }, 60000);
+    } catch (blobErr) {
+      console.warn('Blob export failed, trying fallback:', blobErr);
+    }
+
+    // Method 2: If on mobile phone or client Blob was blocked, open Google's direct CSV export
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+    if ((isMobile || !downloadInitiated) && googleCsvUrl) {
+      try {
+        const win = window.open(googleCsvUrl, '_blank');
+        if (!win || win.closed || typeof win.closed === 'undefined') {
+          window.location.href = googleCsvUrl;
+        }
+        downloadInitiated = true;
+      } catch (e) {
+        window.location.href = googleCsvUrl;
+      }
+    }
+
+    // Method 3: Data URI fallback for webviews where Blob and Google export are both blocked
+    if (!downloadInitiated) {
+      try {
+        const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
+        const link = document.createElement('a');
+        link.setAttribute('href', encodedUri);
+        link.setAttribute('download', fileName);
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => {
+          try { document.body.removeChild(link); } catch (e) {}
+        }, 1000);
+      } catch (uriErr) {
+        console.warn('Data URI export failed:', uriErr);
+      }
+    }
 
     setDownloadNotice(responses.length > 0 ? 'CSV downloaded successfully!' : 'Downloaded template CSV roster.');
     setTimeout(() => setDownloadNotice(''), 3500);
@@ -247,7 +303,8 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                 </button>
 
                 <button
-                  onClick={handleExportCSV}
+                  type="button"
+                  onClick={(e) => handleExportCSV(e)}
                   className="w-full sm:w-auto px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-[#C6A15B] to-[#9E7A36] text-[#2A0A10] text-[11px] sm:text-xs font-serif font-bold flex items-center justify-center gap-1.5 sm:gap-2 shadow-md hover:brightness-110 transition-all cursor-pointer"
                   title="Download CSV spreadsheet of guest responses"
                 >
