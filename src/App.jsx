@@ -43,6 +43,41 @@ export function App() {
     };
   }, [isDoorOpen]);
 
+  // Preload all ceremony images in the background so they appear instantly when guests scroll
+  useEffect(() => {
+    const imagesToPreload = [
+      '/mehendi_wide.webp',
+      '/mehendi_wide.jpg',
+      '/mayera_wide.webp',
+      '/mayera_wide.jpg',
+      '/tilak_wide.webp',
+      '/tilak_wide.jpg',
+      '/sangeet_wide.webp',
+      '/sangeet_wide.jpg',
+      '/haldi_wide.webp',
+      '/haldi_wide.jpg',
+      '/baraat_wide.webp',
+      '/baraat_wide.jpg',
+      '/wedding_wide.webp',
+      '/wedding_wide.jpg',
+      '/couple_journey_framed.webp',
+      '/couple_journey_framed.jpg'
+    ];
+
+    const preload = () => {
+      imagesToPreload.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      window.requestIdleCallback(preload);
+    } else {
+      setTimeout(preload, 800);
+    }
+  }, []);
+
   // Replay door opening experience: scroll back to top and close doors
   const handleReopenDoor = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

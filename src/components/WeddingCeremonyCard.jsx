@@ -53,13 +53,15 @@ export const WeddingCeremonyCard = ({ ceremony, index = 6 }) => {
     >
       {/* Full-Screen Caricature of Sakshi & Amol Saat Phere Mandap */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
-        <img
-          loading="lazy"
-          decoding="async"
-          src="/wedding_wide.jpg"
-          alt="Sakshi & Amol Auspicious Wedding Saat Phere"
-          className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
-        />
+        <picture className="w-full h-full">
+          <source srcSet="/wedding_wide.webp" type="image/webp" />
+          <img
+            decoding="async"
+            src="/wedding_wide.jpg"
+            alt="Sakshi & Amol Auspicious Wedding Saat Phere"
+            className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
+          />
+        </picture>
         {/* Subtle warm ambient gradient behind lower text area for effortless reading */}
         <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#FAF7F0]/80 via-[#FAF7F0]/40 to-transparent pointer-events-none" />
       </div>

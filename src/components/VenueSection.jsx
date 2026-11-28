@@ -96,7 +96,7 @@ export const VenueSection = () => {
               <div className="p-2 rounded-xl bg-[#FFFDF9] border border-[#C6A15B]/40">
                 <Plane className="w-5 h-5 mx-auto text-[#741C27] mb-1" />
                 <span className="text-[10px] font-serif uppercase tracking-wider text-[#9E7A36] block font-bold">Airports</span>
-                <span className="text-[11px] font-semibold text-[#4E0F17]">Durgapur / Ranchi</span>
+                <span className="text-[11px] font-semibold text-[#4E0F17]">Durgapur / Ranchi (Andal Airport)</span>
               </div>
 
               <div className="p-2 rounded-xl bg-[#FFFDF9] border border-[#C6A15B]/40">

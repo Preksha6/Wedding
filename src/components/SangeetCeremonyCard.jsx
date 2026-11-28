@@ -58,13 +58,15 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
     >
       {/* Full-Screen Caricature of Sakshi & Amol Dancing on Sangeet Night */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none">
-        <img
-          loading="lazy"
-          decoding="async"
-          src="/sangeet_wide.jpg"
-          alt="Sakshi & Amol Sangeet Dance Performance"
-          className="w-full h-full object-cover object-center opacity-85 transition-opacity duration-300"
-        />
+        <picture className="w-full h-full">
+          <source srcSet="/sangeet_wide.webp" type="image/webp" />
+          <img
+            decoding="async"
+            src="/sangeet_wide.jpg"
+            alt="Sakshi & Amol Sangeet Dance Performance"
+            className="w-full h-full object-cover object-center opacity-85 transition-opacity duration-300"
+          />
+        </picture>
         {/* Subtle royal purple / obsidian ambient gradient for enhanced contrast */}
         <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#0B0814]/95 via-[#0B0814]/60 to-transparent pointer-events-none" />
       </div>

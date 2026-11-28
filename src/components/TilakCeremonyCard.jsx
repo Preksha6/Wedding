@@ -51,15 +51,17 @@ export const TilakCeremonyCard = ({ ceremony, index = 2 }) => {
       ref={sectionRef}
       className="relative w-full min-h-[100dvh] overflow-hidden flex flex-col items-center justify-between py-6 sm:py-8 px-4 text-center select-none"
     >
-      {/* Full-Screen Stuck Caricature of Sakshi & Amol Tilak Ceremony */}
+      {/* Full-Screen Caricature of Sakshi & Amol Tilak Ceremony */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
-        <img
-          loading="lazy"
-          decoding="async"
-          src="/tilak_wide.jpg"
-          alt="Sakshi & Amol Tilak Ceremony"
-          className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
-        />
+        <picture className="w-full h-full">
+          <source srcSet="/tilak_wide.webp" type="image/webp" />
+          <img
+            decoding="async"
+            src="/tilak_wide.jpg"
+            alt="Sakshi & Amol Tilak Ceremony"
+            className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
+          />
+        </picture>
         {/* Subtle warm ambient gradient behind lower text area for effortless reading */}
         <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#FAF7F0]/80 via-[#FAF7F0]/40 to-transparent pointer-events-none" />
       </div>

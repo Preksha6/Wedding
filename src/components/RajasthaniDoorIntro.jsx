@@ -47,13 +47,16 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
       {/*    Ensures the palace imagery seamlessly covers 100% of the screen        */}
       {/* ========================================================================= */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
-        <img
-          src="/intro_wide.jpg"
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover blur-2xl scale-110 opacity-50 brightness-95"
-        />
+        <picture className="w-full h-full">
+          <source srcSet="/intro_wide.webp" type="image/webp" />
+          <img
+            src="/intro_wide.jpg"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover blur-2xl scale-110 opacity-50 brightness-95"
+          />
+        </picture>
         <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#FAF7F0]/40 to-[#FAF7F0]/80" />
         <div className="absolute inset-0 bg-jaali opacity-20" />
       </div>
@@ -394,14 +397,17 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
           className="relative w-1/2 h-full overflow-hidden bg-[#2D160B] select-none"
         >
           {/* Left 50% of Full-Screen Widescreen Palace Image */}
-          <img
-            src="/intro_wide.jpg"
-            alt="Rajasthani Palace Entrance - Left"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute top-0 left-0 h-full w-[200%] max-w-none object-cover pointer-events-none select-none"
-            style={{ objectPosition: 'center center' }}
-          />
+          <picture>
+            <source srcSet="/intro_wide.webp" type="image/webp" />
+            <img
+              src="/intro_wide.jpg"
+              alt="Rajasthani Palace Entrance - Left"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute top-0 left-0 h-full w-[200%] max-w-none object-cover pointer-events-none select-none"
+              style={{ objectPosition: 'center center' }}
+            />
+          </picture>
           {/* Realistic 3D Inward Shadow Depth */}
           <motion.div
             animate={{ opacity: isOpen ? 0.8 : 0 }}
@@ -427,14 +433,17 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
           className="relative w-1/2 h-full overflow-hidden bg-[#2D160B] select-none"
         >
           {/* Right 50% of Full-Screen Widescreen Palace Image */}
-          <img
-            src="/intro_wide.jpg"
-            alt="Rajasthani Palace Entrance - Right"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute top-0 right-0 h-full w-[200%] max-w-none object-cover pointer-events-none select-none"
-            style={{ objectPosition: 'center center' }}
-          />
+          <picture>
+            <source srcSet="/intro_wide.webp" type="image/webp" />
+            <img
+              src="/intro_wide.jpg"
+              alt="Rajasthani Palace Entrance - Right"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute top-0 right-0 h-full w-[200%] max-w-none object-cover pointer-events-none select-none"
+              style={{ objectPosition: 'center center' }}
+            />
+          </picture>
           {/* Realistic 3D Inward Shadow Depth */}
           <motion.div
             animate={{ opacity: isOpen ? 0.8 : 0 }}

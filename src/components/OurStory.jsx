@@ -63,13 +63,15 @@ export const OurStory = () => {
             {/* Inner Frame with Real Couple Photograph */}
             <div className="relative rounded-2xl overflow-hidden border border-[#C6A15B]/40 bg-[#FFF8EE] flex flex-col items-center justify-center p-2">
               <div className="relative w-full h-[320px] sm:h-[370px] rounded-xl overflow-hidden shadow-inner bg-[#FAF7F0] group">
-                <img
-                  src={customPhotoUrl || "/couple_journey_framed.jpg"}
-                  alt="Sakshi & Amol - Our Journey"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
+                <picture className="w-full h-full">
+                  {!customPhotoUrl && <source srcSet="/couple_journey_framed.webp" type="image/webp" />}
+                  <img
+                    src={customPhotoUrl || "/couple_journey_framed.jpg"}
+                    alt="Sakshi & Amol - Our Journey"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                </picture>
                 {customPhotoUrl && (
                   <button
                     onClick={() => setCustomPhotoUrl(null)}

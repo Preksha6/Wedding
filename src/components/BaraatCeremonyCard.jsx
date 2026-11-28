@@ -53,13 +53,15 @@ export const BaraatCeremonyCard = ({ ceremony, index = 5 }) => {
     >
       {/* Full-Screen Caricature of Amol Baraat on Chariot with Brass Band */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
-        <img
-          loading="lazy"
-          decoding="async"
-          src="/baraat_wide.jpg"
-          alt="Amol Royal Baraat Procession"
-          className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
-        />
+        <picture className="w-full h-full">
+          <source srcSet="/baraat_wide.webp" type="image/webp" />
+          <img
+            decoding="async"
+            src="/baraat_wide.jpg"
+            alt="Amol Royal Baraat Procession"
+            className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
+          />
+        </picture>
         {/* Subtle warm ambient gradient behind lower text area for effortless reading */}
         <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#FAF7F0]/80 via-[#FAF7F0]/40 to-transparent pointer-events-none" />
       </div>
