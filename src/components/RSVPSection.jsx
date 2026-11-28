@@ -27,6 +27,14 @@ export const RSVPSection = ({ onOpenAdmin }) => {
   const [isVideoMuted, setIsVideoMuted] = useState(false);
   const [hasUnmutedOnce, setHasUnmutedOnce] = useState(false);
 
+  // Preload celebration video in background so it is completely cached in memory for instant playback
+  useEffect(() => {
+    const videoPreloader = document.createElement('video');
+    videoPreloader.src = '/rsvp_celebration.mp4';
+    videoPreloader.preload = 'auto';
+    videoPreloader.load();
+  }, []);
+
   // When form is submitted, pause background music and play celebration video
   useEffect(() => {
     if (isSubmitted && videoRef.current) {
@@ -400,7 +408,7 @@ export const RSVPSection = ({ onOpenAdmin }) => {
                     ref={videoRef}
                     src="/rsvp_celebration.mp4"
                     poster="/rsvp_celebration_poster.jpg"
-                    preload="none"
+                    preload="auto"
                     playsInline
                     autoPlay
                     muted={isVideoMuted}

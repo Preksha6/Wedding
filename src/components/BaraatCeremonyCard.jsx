@@ -2,48 +2,45 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Calendar, ChevronDown } from 'lucide-react';
 
 export const BaraatCeremonyCard = ({ ceremony, index = 5 }) => {
-  const containerRef = useRef(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const sectionRef = useRef(null);
+  const [revealedStep, setRevealedStep] = useState(0);
 
-    // Optimized 60fps RAF scroll tracking with off-screen boundary bypass
+  // Normal timed transition that reveals one detail at a time when in view
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const container = containerRef.current;
-          if (container) {
-            const rect = container.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            if (rect.bottom >= -50 && rect.top <= windowHeight + 50) {
-              const totalScrollable = rect.height - windowHeight;
-              if (totalScrollable > 0) {
-                const currentScroll = -rect.top;
-                const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
-                setScrollProgress(progress);
-              }
-            }
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
+    let t1, t2;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealedStep((prev) => Math.max(prev, 1));
+          t1 = setTimeout(() => {
+            setRevealedStep((prev) => Math.max(prev, 2));
+          }, 500);
+          t2 = setTimeout(() => {
+            setRevealedStep((prev) => Math.max(prev, 3));
+          }, 1000);
+        }
+      },
+      { threshold: 0.2 }
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, []);
 
-      // Paced cinematic scroll thresholds: ensures each detail reveals one by one as the guest scrolls
-  const showDetail1 = scrollProgress >= 0.05; // 1. Ceremony title & tagline
-  const showDetail2 = scrollProgress >= 0.38; // 2. Date & Muhurat Time + Calendar button
-  const showDetail3 = scrollProgress >= 0.70; // 3. Venue + Location button
+  const showDetail1 = revealedStep >= 1;
+  const showDetail2 = revealedStep >= 2;
+  const showDetail3 = revealedStep >= 3;
 
   const googleMapsUrl = ceremony?.googleMapsUrl || "https://www.google.com/maps/search/?api=1&query=Sri+Agarwal+Dharamshala+Jharia";
   const calendarUrl = ceremony?.calendarUrl || "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sakshi+%26+Amol+-+The+Grand+Baraat&dates=20270220T173000/20270220T200000&details=The+Grand+Baraat+Procession+of+Sakshi+Maheshwari+%26+Amol+Agarwal&location=Sri+Agarwal+Dharamshala,+Jharia";
 
-  // Clean shadow style for crisp text legibility directly over the royal procession pavement
   const textShadowStyle = {
     textShadow: '0 1px 2px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.8)',
   };
@@ -51,260 +48,227 @@ export const BaraatCeremonyCard = ({ ceremony, index = 5 }) => {
   return (
     <section
       id="baraat"
-      ref={containerRef}
-      className="relative w-full select-none"
-      style={{ height: '260vh' }}
+      ref={sectionRef}
+      className="relative w-full min-h-[100dvh] overflow-hidden flex flex-col items-center justify-between py-6 sm:py-8 px-4 text-center select-none"
     >
-      {/* ========================================================================= */}
-      {/* 1. STUCK / PINNED VIEWPORT (Stays locked on screen for the entire 260vh)   */}
-      {/* ========================================================================= */}
-      <div 
-        className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-between py-6 sm:py-8 px-4 text-center select-none"
-        style={{ position: 'sticky', top: 0, height: '100dvh' }}
-      >
-        {/* Full-Screen Stuck Caricature of Amol's Grand Baraat Procession (Clean, Zero Watermarks, 20% Transparency) */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
-          <img
-            loading="lazy"
-            decoding="async"
-            src="/baraat_wide.jpg"
-            alt="Amol The Grand Baraat Procession"
-            className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
-          />
-          {/* Subtle warm ambient gradient behind lower text area for effortless reading */}
-          <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#FAF7F0]/80 via-[#FAF7F0]/40 to-transparent pointer-events-none" />
-        </div>
+      {/* Full-Screen Caricature of Amol Baraat on Chariot with Brass Band */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
+        <img
+          loading="lazy"
+          decoding="async"
+          src="/baraat_wide.jpg"
+          alt="Amol Royal Baraat Procession"
+          className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
+        />
+        {/* Subtle warm ambient gradient behind lower text area for effortless reading */}
+        <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#FAF7F0]/80 via-[#FAF7F0]/40 to-transparent pointer-events-none" />
+      </div>
 
-        {/* TOP: Auspicious Invocation (Always visible) */}
-        <div className="relative z-20 flex flex-col items-center mt-2 pointer-events-none">
-          <span 
-            className="font-devanagari text-xs sm:text-sm font-bold tracking-[0.18em]"
+      {/* TOP: Auspicious Invocation (Always visible) */}
+      <div className="relative z-20 flex flex-col items-center mt-2 pointer-events-none">
+        <span 
+          className="font-devanagari text-xs sm:text-sm font-bold tracking-[0.18em]"
+          style={{ color: '#1A0407', ...textShadowStyle }}
+        >
+          ॥ श्री गणेशाय नमः ॥
+        </span>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 2. DETAILS REVEALING ONE BY ONE WITH NORMAL TIMED TRANSITIONS              */}
+      {/* ========================================================================= */}
+      <div className="relative z-20 w-full max-w-xl mx-auto flex flex-col items-center justify-center my-auto px-4 pointer-events-auto">
+        
+        {/* DETAIL 1: Ceremony Name & Auspicious Blessing */}
+        <div 
+          className="transition-all duration-700 ease-out transform" 
+          style={{ 
+            opacity: showDetail1 ? 1 : 0, 
+            transform: showDetail1 ? 'translateY(0)' : 'translateY(20px)' 
+          }}
+        >
+          <p 
+            className="font-devanagari text-sm sm:text-base font-bold tracking-[0.16em] mb-0.5"
             style={{ color: '#1A0407', ...textShadowStyle }}
           >
-            ॥ श्री गणेशाय नमः ॥
-          </span>
+            ॥ शाही बारात एवं तोरण ॥
+          </p>
+          <h2 
+            className="font-cormorant font-bold leading-tight"
+            style={{ 
+              fontFamily: '"Cormorant Garamond", serif', 
+              fontSize: 'clamp(32px, 5.5vw, 44px)',
+              fontWeight: 800,
+              color: '#1A0407',
+              margin: 0,
+              ...textShadowStyle
+            }}
+          >
+            The Grand Baraat
+          </h2>
+          <p 
+            className="font-cormorant italic text-center leading-snug"
+            style={{ 
+              fontFamily: '"Cormorant Garamond", serif', 
+              fontSize: 'clamp(15px, 2.8vw, 19px)',
+              fontWeight: 700,
+              color: '#1A0407',
+              marginTop: '1px',
+              marginBottom: '4px',
+              ...textShadowStyle
+            }}
+          >
+            “A Royal Procession of Music, Safas & Celebrations”
+          </p>
         </div>
 
-        {/* ========================================================================= */}
-        {/* 2. CUMULATIVE DETAILS REVEALING WITH EVERY SCROLL                          */}
-        {/*    With every scroll, one detail appears until all details are shown!     */}
-        {/*    Clean, Pure Ivory Garden Typography directly on the scene (NO BLUR BOX) */}
-        {/* ========================================================================= */}
-        <div className="relative z-20 w-full max-w-xl mx-auto flex flex-col items-center justify-center my-auto px-4 pointer-events-auto">
+        {/* DETAIL 2: Date & Procession Timing + Calendar Button */}
+        <div 
+          className="mt-3 transition-all duration-700 ease-out transform flex flex-col items-center"
+          style={{ 
+            opacity: showDetail2 ? 1 : 0, 
+            transform: showDetail2 ? 'translateY(0)' : 'translateY(20px)',
+            pointerEvents: showDetail2 ? 'auto' : 'none'
+          }}
+        >
+          <p 
+            className="font-cormorant font-bold text-center leading-tight m-0"
+            style={{ 
+              fontFamily: '"Cormorant Garamond", serif', 
+              fontSize: 'clamp(23px, 4.4vw, 32px)',
+              fontWeight: 800,
+              letterSpacing: '0.01em',
+              color: '#1A0407',
+              ...textShadowStyle
+            }}
+          >
+            Saturday, 20 February 2027 • 05:30 PM Assembly
+          </p>
           
-          {/* DETAIL 1: Ceremony Name & Auspicious Blessing */}
-          <div className="transition-all duration-700 ease-out transform" style={{ opacity: showDetail1 ? 1 : 0, transform: showDetail1 ? 'translateY(0)' : 'translateY(20px)' }}>
-            <p 
-              className="font-devanagari text-sm sm:text-base font-bold tracking-[0.16em] mb-0.5"
-              style={{ color: '#1A0407', ...textShadowStyle }}
-            >
-              ॥ शाही बारात एवं तोरण ॥
-            </p>
-            <h2 
-              className="font-cormorant font-bold leading-tight"
-              style={{ 
-                fontFamily: '"Cormorant Garamond", serif', 
-                fontSize: 'clamp(32px, 5.5vw, 44px)',
-                fontWeight: 800,
-                color: '#1A0407',
-                margin: 0,
-                ...textShadowStyle
-              }}
-            >
-              The Grand Baraat
-            </h2>
-            <p 
-              className="font-cormorant italic text-center leading-snug"
-              style={{ 
-                fontFamily: '"Cormorant Garamond", serif', 
-                fontSize: 'clamp(15px, 2.8vw, 19px)',
-                fontWeight: 700,
-                color: '#1A0407',
-                marginTop: '1px',
-                marginBottom: '4px',
-                ...textShadowStyle
-              }}
-            >
-              “A Royal Procession of Music, Safas & Celebrations”
-            </p>
-          </div>
-
-          {/* DETAIL 2: Date & Procession Timing + Calendar Button */}
-          {showDetail1 && (
-            <div 
-              className="mt-3 transition-all duration-700 ease-out transform flex flex-col items-center"
-              style={{ 
-                opacity: showDetail2 ? 1 : 0, 
-                transform: showDetail2 ? 'translateY(0)' : 'translateY(20px)',
-                pointerEvents: showDetail2 ? 'auto' : 'none'
-              }}
-            >
-              <p 
-                className="font-cormorant font-bold text-center leading-tight m-0"
-                style={{ 
-                  fontFamily: '"Cormorant Garamond", serif', 
-                  fontSize: 'clamp(23px, 4.4vw, 32px)',
-                  fontWeight: 800,
-                  letterSpacing: '0.01em',
-                  color: '#1A0407',
-                  ...textShadowStyle
-                }}
-              >
-                Saturday, 20 February 2027 • 05:30 PM Assembly
-              </p>
-              
-              <a
-                href={calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.38em',
-                  fontFamily: '"Cormorant Garamond", serif',
-                  fontSize: 'clamp(13px, 2.2vw, 15px)',
-                  fontWeight: 700,
-                  color: '#1A0407',
-                  textDecoration: 'none',
-                  border: '1.5px solid #1A0407',
-                  borderRadius: '999px',
-                  padding: '0.28em 0.95em',
-                  lineHeight: '1',
-                  marginTop: '6px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.88)',
-                  backdropFilter: 'blur(4px)',
-                  transition: 'all 0.2s ease',
-                }}
-                className="hover:bg-white hover:shadow-sm"
-              >
-                <span>Add to Calendar</span>
-                <Calendar className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          )}
-
-          {/* DETAIL 3: Venue + Location Button */}
-          {showDetail2 && (
-            <div 
-              className="mt-3 transition-all duration-700 ease-out transform flex flex-col items-center"
-              style={{ 
-                opacity: showDetail3 ? 1 : 0, 
-                transform: showDetail3 ? 'translateY(0)' : 'translateY(20px)',
-                pointerEvents: showDetail3 ? 'auto' : 'none'
-              }}
-            >
-              <p 
-                className="font-cormorant font-bold text-center leading-tight m-0"
-                style={{ 
-                  fontFamily: '"Cormorant Garamond", serif', 
-                  fontSize: 'clamp(16px, 3vw, 21px)',
-                  fontWeight: 800,
-                  color: '#1A0407',
-                  ...textShadowStyle
-                }}
-              >
-                Sri Agarwal Dharamshala, Jharia
-              </p>
-
-              <a
-                href={googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.38em',
-                  fontFamily: '"Cormorant Garamond", serif',
-                  fontSize: 'clamp(13px, 2.2vw, 15px)',
-                  fontWeight: 700,
-                  color: '#1A0407',
-                  textDecoration: 'none',
-                  border: '1.5px solid #1A0407',
-                  borderRadius: '999px',
-                  padding: '0.24em 0.85em',
-                  lineHeight: '1',
-                  marginTop: '4px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.88)',
-                  backdropFilter: 'blur(4px)',
-                  transition: 'all 0.2s ease',
-                }}
-                className="hover:bg-white hover:shadow-sm"
-              >
-                <span>Location</span>
-                <svg width="0.46em" height="0.46em" viewBox="5 6 13 13" fill="currentColor" aria-hidden="true" style={{ flexShrink: 0 }}>
-                  <path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"></path>
-                </svg>
-              </a>
-            </div>
-          )}
-
+          <a
+            href={calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.38em',
+              fontFamily: '"Cormorant Garamond", serif',
+              fontSize: 'clamp(13px, 2.2vw, 15px)',
+              fontWeight: 700,
+              color: '#1A0407',
+              textDecoration: 'none',
+              border: '1.5px solid #1A0407',
+              borderRadius: '999px',
+              padding: '0.28em 0.95em',
+              lineHeight: '1',
+              marginTop: '6px',
+              backgroundColor: 'rgba(255, 255, 255, 0.88)',
+              backdropFilter: 'blur(4px)',
+              transition: 'all 0.2s ease',
+            }}
+            className="hover:bg-white hover:shadow-sm"
+          >
+            <span>Add to Calendar</span>
+            <Calendar className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        {/* ========================================================================= */}
-        {/* 3. BOTTOM: SCROLL PROGRESS INDICATOR & PROMPTS                            */}
-        {/* ========================================================================= */}
-        <div className="relative z-20 flex flex-col items-center gap-1.5 mb-2 pointer-events-none select-none">
-          {!showDetail3 ? (
-            <div className="flex items-center gap-1.5 opacity-85 animate-bounce">
-              <span 
-                style={{ 
-                  fontFamily: '"Cormorant Garamond", serif', 
-                  fontSize: '12.5px', 
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: '#1A0407',
-                  fontWeight: 700,
-                  ...textShadowStyle
-                }}
-              >
-                {!showDetail1
-                  ? "Scroll to reveal Baraat details"
-                  : !showDetail2
-                  ? "Scroll to reveal procession timings"
-                  : "Scroll to reveal assembly venue"}
-              </span>
-              <ChevronDown className="w-4 h-4 text-[#1A0407]" />
-            </div>
-          ) : (
-            <div className="flex items-center gap-1.5 opacity-90 animate-bounce">
-              <span 
-                style={{ 
-                  fontFamily: '"Cormorant Garamond", serif', 
-                  fontSize: '12.5px', 
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: '#1A0407',
-                  fontWeight: 700,
-                  ...textShadowStyle
-                }}
-              >
-                Scroll for Auspicious Wedding (Phere)
-              </span>
-              <ChevronDown className="w-4 h-4 text-[#1A0407]" />
-            </div>
-          )}
+        {/* DETAIL 3: Venue + Location Button */}
+        <div 
+          className="mt-3 transition-all duration-700 ease-out transform flex flex-col items-center"
+          style={{ 
+            opacity: showDetail3 ? 1 : 0, 
+            transform: showDetail3 ? 'translateY(0)' : 'translateY(20px)',
+            pointerEvents: showDetail3 ? 'auto' : 'none'
+          }}
+        >
+          <p 
+            className="font-cormorant font-bold text-center leading-tight m-0"
+            style={{ 
+              fontFamily: '"Cormorant Garamond", serif', 
+              fontSize: 'clamp(16px, 3vw, 21px)',
+              fontWeight: 800,
+              color: '#1A0407',
+              ...textShadowStyle
+            }}
+          >
+            Sri Agarwal Dharamshala, Jharia
+          </p>
 
-          {/* Minimal 3-dot progress indicator */}
-          <div className="flex items-center gap-1.5">
-            {[0, 1, 2].map((dotIndex) => {
-              const isFilled = 
-                (dotIndex === 0 && showDetail1) ||
-                (dotIndex === 1 && showDetail2) ||
-                (dotIndex === 2 && showDetail3);
-              return (
-                <span
-                  key={dotIndex}
-                  className={`block rounded-full transition-all duration-300 ${
-                    isFilled 
-                      ? 'w-2 h-2 bg-[#1A0407]' 
-                      : 'w-1.5 h-1.5 bg-[#1A0407]/30'
-                  }`}
-                />
-              );
-            })}
-          </div>
+          <a
+            href={googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.38em',
+              fontFamily: '"Cormorant Garamond", serif',
+              fontSize: 'clamp(13px, 2.2vw, 15px)',
+              fontWeight: 700,
+              color: '#1A0407',
+              textDecoration: 'none',
+              border: '1.5px solid #1A0407',
+              borderRadius: '999px',
+              padding: '0.24em 0.85em',
+              lineHeight: '1',
+              marginTop: '4px',
+              backgroundColor: 'rgba(255, 255, 255, 0.88)',
+              backdropFilter: 'blur(4px)',
+              transition: 'all 0.2s ease',
+            }}
+            className="hover:bg-white hover:shadow-sm"
+          >
+            <span>Location</span>
+            <svg width="0.46em" height="0.46em" viewBox="5 6 13 13" fill="currentColor" aria-hidden="true" style={{ flexShrink: 0 }}>
+              <path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"></path>
+            </svg>
+          </a>
         </div>
 
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 3. BOTTOM: PROGRESS INDICATOR & NEXT CEREMONY GUIDE                        */}
+      {/* ========================================================================= */}
+      <div className="relative z-20 flex flex-col items-center gap-1.5 mb-2 pointer-events-none select-none">
+        <div className="flex items-center gap-1.5 opacity-90 animate-bounce">
+          <span 
+            style={{ 
+              fontFamily: '"Cormorant Garamond", serif', 
+              fontSize: '12.5px', 
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: '#1A0407',
+              fontWeight: 700,
+              ...textShadowStyle
+            }}
+          >
+            {showDetail3 ? "Scroll for Shaadi & Saat Phere" : "Revealing Baraat Details..."}
+          </span>
+          <ChevronDown className="w-4 h-4 text-[#1A0407]" />
+        </div>
+
+        {/* Minimal 3-dot progress indicator */}
+        <div className="flex items-center gap-1.5">
+          {[0, 1, 2].map((dotIndex) => {
+            const isFilled = 
+              (dotIndex === 0 && showDetail1) ||
+              (dotIndex === 1 && showDetail2) ||
+              (dotIndex === 2 && showDetail3);
+            return (
+              <span
+                key={dotIndex}
+                className={`block rounded-full transition-all duration-300 ${
+                  isFilled 
+                    ? 'w-2 h-2 bg-[#1A0407]' 
+                    : 'w-1.5 h-1.5 bg-[#1A0407]/30'
+                }`}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
   );

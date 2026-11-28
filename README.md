@@ -157,6 +157,9 @@ Create a `.env` file in the project root:
 # Live Google Sheets Webhook URL
 VITE_GOOGLE_SHEETS_URL=https://script.google.com/macros/s/your-google-script-id/exec
 
+# Google Sheets Direct View URL (for Admin Dashboard "Open Sheet" button)
+VITE_GOOGLE_SHEETS_VIEW_URL=https://docs.google.com/spreadsheets/d/your-sheet-id/edit
+
 # Optional: Custom Family Admin Passcode (Default: SAKSHI2027)
 VITE_ADMIN_PASSCODE=SAKSHI2027
 ```
@@ -184,6 +187,7 @@ This project is a static single-page application built on Vite and deploys effor
 2. Framework Preset: **Vite** (Build: `npm run build`, Output: `dist`).
 3. Add Environment Variable:
    * `VITE_GOOGLE_SHEETS_URL`: Your deployed Google Apps Script URL.
+   * `VITE_GOOGLE_SHEETS_VIEW_URL`: Your Google Sheets spreadsheet URL (for the "Open Sheet" button).
    * `VITE_ADMIN_PASSCODE`: Your private family passcode (e.g. `SAKSHI2027`).
 4. Click **Deploy**.
 
