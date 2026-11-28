@@ -56,6 +56,7 @@ export const WeddingCeremonyCard = ({ ceremony, index = 6 }) => {
         <picture className="w-full h-full">
           <source srcSet="/wedding_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
             src="/wedding_wide.jpg"
             alt="Sakshi & Amol Auspicious Wedding Saat Phere"

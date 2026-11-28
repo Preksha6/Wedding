@@ -56,6 +56,7 @@ export const TilakCeremonyCard = ({ ceremony, index = 2 }) => {
         <picture className="w-full h-full">
           <source srcSet="/tilak_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
             src="/tilak_wide.jpg"
             alt="Sakshi & Amol Tilak Ceremony"

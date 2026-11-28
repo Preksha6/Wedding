@@ -56,7 +56,9 @@ export const MayeraCeremonyCard = ({ ceremony, index = 1 }) => {
         <picture className="w-full h-full">
           <source srcSet="/mayera_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             src="/mayera_wide.jpg"
             alt="Sakshi Mayera Bhaat Ceremony"
             className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"

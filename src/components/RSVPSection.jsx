@@ -507,6 +507,17 @@ export const RSVPSection = ({ onOpenAdmin }) => {
           </button>
         </div>
       </div>
+
+      {/* Persistent Hidden Video Tag to guarantee aggressive native browser buffer caching */}
+      <video
+        src="/rsvp_celebration.mp4"
+        preload="auto"
+        muted
+        playsInline
+        aria-hidden="true"
+        className="hidden pointer-events-none"
+        style={{ display: 'none' }}
+      />
     </section>
   );
 };

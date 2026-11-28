@@ -112,45 +112,41 @@ export function App() {
       </section>
 
       {/* ========================================================================= */}
-      {/* UNLOCKED WEDDING CELEBRATIONS & FUNCTIONS                                 */}
-      {/* Unlocked and scrollable immediately once the palace doors are opened      */}
+      {/* WEDDING CELEBRATIONS & FUNCTIONS (Mounted in DOM for instant image preloading) */}
       {/* ========================================================================= */}
-      {isDoorOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative w-full"
+      <div
+        className={`relative w-full transition-opacity duration-700 ${
+          isDoorOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none h-0 overflow-hidden'
+        }`}
+      >
+        {/* 2. WEDDING COUNTDOWN TIMER */}
+        <section 
+          id="countdown" 
+          className="relative py-12 md:py-16 bg-gradient-to-b from-[#FAF7F0] via-[#FFF5E6] to-[#FAF7F0] border-y border-[#C6A15B]/30"
         >
-          {/* 2. WEDDING COUNTDOWN TIMER */}
-          <section 
-            id="countdown" 
-            className="relative py-12 md:py-16 bg-gradient-to-b from-[#FAF7F0] via-[#FFF5E6] to-[#FAF7F0] border-y border-[#C6A15B]/30"
-          >
-            <CountdownTimer targetDate="2027-02-20T19:30:00+05:30" />
-          </section>
+          <CountdownTimer targetDate="2027-02-20T19:30:00+05:30" />
+        </section>
 
-          {/* 3. WEDDING CEREMONIES (Mehendi -> Mayera -> Tilak -> Sangeet -> Haldi -> Baraat -> Shaadi) */}
-          <div id="ceremonies" className="relative w-full">
-            <Ceremonies />
-          </div>
+        {/* 3. WEDDING CEREMONIES (Mehendi -> Mayera -> Tilak -> Sangeet -> Haldi -> Baraat -> Shaadi) */}
+        <div id="ceremonies" className="relative w-full">
+          <Ceremonies />
+        </div>
 
-          {/* 4. COUPLE'S JOURNEY: Two Families. Two Journeys. One Beautiful Beginning */}
-          <div id="story" className="relative w-full">
-            <OurStory />
-          </div>
+        {/* 4. COUPLE'S JOURNEY: Two Families. Two Journeys. One Beautiful Beginning */}
+        <div id="story" className="relative w-full">
+          <OurStory />
+        </div>
 
-          {/* 5. ROYAL VENUE: Sri Agarwal Dharamshala, Jharia */}
-          <div id="venue" className="relative w-full">
-            <VenueSection />
-          </div>
+        {/* 5. ROYAL VENUE: Sri Agarwal Dharamshala, Jharia */}
+        <div id="venue" className="relative w-full">
+          <VenueSection />
+        </div>
 
-          {/* 6. RSVP & CELEBRATION WISHES */}
-          <div id="rsvp" className="relative w-full">
-            <RSVPSection onOpenAdmin={() => setShowAdmin(true)} />
-          </div>
-        </motion.div>
-      )}
+        {/* 6. RSVP & CELEBRATION WISHES */}
+        <div id="rsvp" className="relative w-full">
+          <RSVPSection onOpenAdmin={() => setShowAdmin(true)} />
+        </div>
+      </div>
 
       {/* Family Admin Dashboard Modal */}
       <AdminDashboard

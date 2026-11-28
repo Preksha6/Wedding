@@ -56,6 +56,7 @@ export const HaldiCeremonyCard = ({ ceremony, index = 4 }) => {
         <picture className="w-full h-full">
           <source srcSet="/haldi_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
             src="/haldi_wide.jpg"
             alt="Sakshi & Amol Haldi Ceremony"

@@ -60,7 +60,9 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
         <picture className="w-full h-full">
           <source srcSet="/mehendi_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             src="/mehendi_wide.jpg"
             alt="Sakshi Mehendi Ceremony on Floral Swing"
             className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"

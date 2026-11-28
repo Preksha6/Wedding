@@ -61,6 +61,7 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
         <picture className="w-full h-full">
           <source srcSet="/sangeet_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
             src="/sangeet_wide.jpg"
             alt="Sakshi & Amol Sangeet Dance Performance"

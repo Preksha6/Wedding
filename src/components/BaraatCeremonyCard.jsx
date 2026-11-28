@@ -56,6 +56,7 @@ export const BaraatCeremonyCard = ({ ceremony, index = 5 }) => {
         <picture className="w-full h-full">
           <source srcSet="/baraat_wide.webp" type="image/webp" />
           <img
+            loading="eager"
             decoding="async"
             src="/baraat_wide.jpg"
             alt="Amol Royal Baraat Procession"
