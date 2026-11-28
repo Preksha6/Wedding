@@ -7,22 +7,29 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
   const containerRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Track natural window scrolling through the pinned 300vh Mehendi container
+    // Optimized 60fps RAF scroll tracking with off-screen boundary bypass
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const container = containerRef.current;
-      if (!container) return;
-
-      const rect = container.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const totalScrollable = rect.height - windowHeight;
-
-      if (totalScrollable <= 0) return;
-
-      // Calculate progress from 0.0 to 1.0 within the Mehendi section
-      const currentScroll = -rect.top;
-      const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
-      setScrollProgress(progress);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const container = containerRef.current;
+          if (container) {
+            const rect = container.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            if (rect.bottom >= -50 && rect.top <= windowHeight + 50) {
+              const totalScrollable = rect.height - windowHeight;
+              if (totalScrollable > 0) {
+                const currentScroll = -rect.top;
+                const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
+                setScrollProgress(progress);
+              }
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -49,10 +56,10 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
       id="mehendi"
       ref={containerRef}
       className="relative w-full select-none"
-      style={{ height: '300vh' }}
+      style={{ height: '160vh' }}
     >
       {/* ========================================================================= */}
-      {/* 1. STUCK / PINNED VIEWPORT (Stays locked on screen for the entire 300vh)   */}
+      {/* 1. STUCK / PINNED VIEWPORT (Stays locked on screen for the entire 160vh)   */}
       {/* ========================================================================= */}
       <div 
         className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-between py-6 sm:py-8 px-4 text-center select-none"
@@ -61,6 +68,8 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
         {/* Full-Screen Stuck Caricature of Sakshi on Swing (Clean, Zero Watermarks, 20% Transparency) */}
         <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
           <img
+            loading="lazy"
+            decoding="async"
             src="/mehendi_wide.jpg"
             alt="Sakshi Mehendi Ceremony on Floral Swing"
             className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"

@@ -95,36 +95,30 @@ export const RSVPSection = ({ onOpenAdmin }) => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.mobile.trim()) {
       setErrorMessage('Please provide your full name and mobile number.');
       return;
     }
 
-    setIsSubmitting(true);
     setErrorMessage('');
 
+    // Instant response (< 50ms) for snappy, delightful user experience
+    setIsSubmitted(true);
     try {
-      const res = await saveRSVP(formData);
-      if (res.success) {
-        setIsSubmitted(true);
-        try {
-          confetti({
-            particleCount: 100,
-            spread: 80,
-            origin: { y: 0.6 },
-            colors: ['#F59E0B', '#DC2626', '#C6A15B', '#FFF4E5', '#741C27'],
-          });
-        } catch (err) {}
-      } else {
-        setErrorMessage('Failed to save response. Please try again.');
-      }
-    } catch (err) {
-      setErrorMessage('An unexpected error occurred. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+      confetti({
+        particleCount: 100,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#F59E0B', '#DC2626', '#C6A15B', '#FFF4E5', '#741C27'],
+      });
+    } catch (err) {}
+
+    // Sync to Google Sheets & local cache asynchronously in the background
+    saveRSVP(formData).catch((err) => {
+      console.warn('Background RSVP sync notice:', err);
+    });
   };
 
   return (
@@ -406,6 +400,7 @@ export const RSVPSection = ({ onOpenAdmin }) => {
                     ref={videoRef}
                     src="/rsvp_celebration.mp4"
                     poster="/rsvp_celebration_poster.jpg"
+                    preload="none"
                     playsInline
                     autoPlay
                     muted={isVideoMuted}

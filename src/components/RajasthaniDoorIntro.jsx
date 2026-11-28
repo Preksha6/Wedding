@@ -50,6 +50,8 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
         <img
           src="/intro_wide.jpg"
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover blur-2xl scale-110 opacity-50 brightness-95"
         />
         <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#FAF7F0]/40 to-[#FAF7F0]/80" />
@@ -395,6 +397,8 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
           <img
             src="/intro_wide.jpg"
             alt="Rajasthani Palace Entrance - Left"
+            fetchPriority="high"
+            decoding="async"
             className="absolute top-0 left-0 h-full w-[200%] max-w-none object-cover pointer-events-none select-none"
             style={{ objectPosition: 'center center' }}
           />
@@ -426,6 +430,8 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
           <img
             src="/intro_wide.jpg"
             alt="Rajasthani Palace Entrance - Right"
+            fetchPriority="high"
+            decoding="async"
             className="absolute top-0 right-0 h-full w-[200%] max-w-none object-cover pointer-events-none select-none"
             style={{ objectPosition: 'center center' }}
           />

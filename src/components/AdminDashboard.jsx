@@ -190,8 +190,8 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
               <div className="flex items-center gap-2 flex-wrap">
                 <a
-                  href={process.env.VITE_GOOGLE_SHEET_URL}
-                 target="_blank"
+                  href="https://docs.google.com/spreadsheets/d/1itZvjeMtjEu4DInAeg3mGBTwqSR8REMTYJF6mzTgKF4/edit"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="px-3.5 py-2 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/50 text-xs font-serif text-emerald-300 flex items-center gap-1.5 transition-colors"
                   title="Open live Google Spreadsheet in new tab"

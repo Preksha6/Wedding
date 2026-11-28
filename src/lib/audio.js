@@ -29,7 +29,7 @@ class WeddingAudioManager {
       this.audioElement.src = this.audioSrc;
       this.audioElement.loop = true;
       this.audioElement.volume = this.volume;
-      this.audioElement.preload = 'auto';
+      this.audioElement.preload = 'none';
 
       this.audioElement.addEventListener('play', () => {
         this.isPlaying = true;

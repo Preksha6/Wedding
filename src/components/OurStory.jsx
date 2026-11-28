@@ -66,6 +66,8 @@ export const OurStory = () => {
                 <img
                   src={customPhotoUrl || "/couple_journey_framed.jpg"}
                   alt="Sakshi & Amol - Our Journey"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
                 {customPhotoUrl && (
