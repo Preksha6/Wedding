@@ -12,8 +12,30 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCeremony, setSelectedCeremony] = useState('all');
+  const [downloadNotice, setDownloadNotice] = useState('');
 
-  const CORRECT_PASSCODE = (import.meta.env.VITE_ADMIN_PASSCODE ).trim().toUpperCase();
+  const googleSheetViewUrl = import.meta.env.VITE_GOOGLE_SHEETS_VIEW_URL || '';
+
+  const handleOpenSheet = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (!googleSheetViewUrl) {
+      alert('Google Sheet View URL is not configured. Please add VITE_GOOGLE_SHEETS_VIEW_URL to your environment variables.');
+      return;
+    }
+    try {
+      const win = window.open(googleSheetViewUrl, '_blank', 'noopener,noreferrer');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.assign(googleSheetViewUrl);
+      }
+    } catch (err) {
+      window.location.assign(googleSheetViewUrl);
+    }
+  };
+
+  const CORRECT_PASSCODE = (import.meta.env.VITE_ADMIN_PASSCODE || 'SAKSHI2027').trim().toUpperCase();
 
   const loadData = async () => {
     setIsLoading(true);
@@ -66,8 +88,6 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
   // Export to CSV Function with individual ceremony columns
   const handleExportCSV = () => {
-    if (responses.length === 0) return;
-
     const ceremoniesList = WEDDING_DATA.ceremonies || [];
     
     // Dedicated column headers for each ceremony
@@ -83,36 +103,55 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
       'Date Submitted'
     ];
 
-    const rows = responses.map((r) => {
-      const isAccepted = r.attending === 'accepted';
-      const guestCeremonies = Array.isArray(r.ceremonies) ? r.ceremonies : [];
+    const rows = responses.length > 0
+      ? responses.map((r) => {
+          const isAccepted = r.attending === 'accepted';
+          const guestCeremonies = Array.isArray(r.ceremonies) ? r.ceremonies : [];
 
-      // Check attendance for each individual ceremony
-      const ceremonyStatusCols = ceremoniesList.map((c) => {
-        const isAttendingThis = isAccepted && guestCeremonies.includes(c.id);
-        return isAttendingThis ? '"Attending"' : '"Not Attending"';
-      });
+          // Check attendance for each individual ceremony
+          const ceremonyStatusCols = ceremoniesList.map((c) => {
+            const isAttendingThis = isAccepted && guestCeremonies.includes(c.id);
+            return isAttendingThis ? '"Attending"' : '"Not Attending"';
+          });
 
-      return [
-        `"${(r.fullName || r.full_name || '').replace(/"/g, '""')}"`,
-        `"${(r.mobile || '').replace(/"/g, '""')}"`,
-        `"${isAccepted ? 'Accepted' : 'Declined'}"`,
-        isAccepted ? (r.guestCount ?? r.guest_count ?? 1) : 0,
-        ...ceremonyStatusCols,
-        `"${(r.blessings || '').replace(/"/g, '""')}"`,
-        `"${new Date(r.created_at).toLocaleDateString()}"`,
-      ];
-    });
+          return [
+            `"${(r.fullName || r.full_name || '').replace(/"/g, '""')}"`,
+            `"${(r.mobile || '').replace(/"/g, '""')}"`,
+            `"${isAccepted ? 'Accepted' : 'Declined'}"`,
+            isAccepted ? (r.guestCount ?? r.guest_count ?? 1) : 0,
+            ...ceremonyStatusCols,
+            `"${(r.blessings || '').replace(/"/g, '""')}"`,
+            `"${new Date(r.created_at || Date.now()).toLocaleDateString()}"`,
+          ];
+        })
+      : [
+          [
+            '"(No guest responses recorded yet)"',
+            '""',
+            '""',
+            0,
+            ...ceremoniesList.map(() => '""'),
+            '""',
+            `"${new Date().toLocaleDateString()}"`
+          ]
+        ];
 
     // \uFEFF Byte Order Mark ensures Microsoft Excel & Google Sheets correctly decode UTF-8 characters
-    const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const blobUrl = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
+    link.href = blobUrl;
     link.setAttribute('download', `Sakshi_Amol_Wedding_RSVP_Roster_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    setTimeout(() => {
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    }, 150);
+
+    setDownloadNotice(responses.length > 0 ? 'CSV downloaded successfully!' : 'Downloaded template CSV roster.');
+    setTimeout(() => setDownloadNotice(''), 3500);
   };
 
   if (!isOpen) return null;
@@ -189,16 +228,15 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
-                <a
-                  href="https://docs.google.com/spreadsheets/d/1itZvjeMtjEu4DInAeg3mGBTwqSR8REMTYJF6mzTgKF4/edit"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-2 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/50 text-xs font-serif text-emerald-300 flex items-center gap-1.5 transition-colors"
+                <button
+                  type="button"
+                  onClick={handleOpenSheet}
+                  className="px-3.5 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/70 text-xs font-serif text-emerald-300 flex items-center gap-1.5 transition-all shadow-md hover:brightness-110 cursor-pointer"
                   title="Open live Google Spreadsheet in new tab"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Open Sheet</span>
-                </a>
+                </button>
 
                 <button
                   onClick={loadData}
@@ -211,13 +249,22 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
                 <button
                   onClick={handleExportCSV}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C6A15B] to-[#9E7A36] text-[#2A0A10] text-xs font-serif font-bold flex items-center gap-2 shadow-md hover:brightness-110"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C6A15B] to-[#9E7A36] text-[#2A0A10] text-xs font-serif font-bold flex items-center gap-2 shadow-md hover:brightness-110 transition-all cursor-pointer"
+                  title="Download CSV spreadsheet of guest responses"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export CSV</span>
                 </button>
               </div>
             </div>
+
+            {downloadNotice && (
+              <div className="pt-2 text-right">
+                <span className="inline-block text-[11px] font-serif text-emerald-300 bg-emerald-950/90 border border-emerald-500/60 px-3 py-1 rounded-full animate-pulse shadow-md">
+                  ✓ {downloadNotice}
+                </span>
+              </div>
+            )}
 
             {/* KPI STATS CARDS */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
@@ -296,6 +343,14 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                         <p className="text-xs font-serif text-[#E9B8AD] mt-1 max-w-sm mx-auto">
                           Your spreadsheet is connected. No responses have been submitted to your Google Sheet yet. Once guests fill out the RSVP form, their submissions will sync here automatically!
                         </p>
+                        <button
+                          type="button"
+                          onClick={handleOpenSheet}
+                          className="mt-4 px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/70 text-xs font-serif text-emerald-300 inline-flex items-center gap-1.5 transition-all shadow-md hover:brightness-110 cursor-pointer"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Open Live Google Sheet</span>
+                        </button>
                       </td>
                     </tr>
                   ) : filteredResponses.length === 0 ? (

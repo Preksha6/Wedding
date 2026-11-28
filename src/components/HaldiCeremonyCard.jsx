@@ -35,11 +35,10 @@ export const HaldiCeremonyCard = ({ ceremony, index = 4 }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Flags indicating whether each detail should be visible based on scroll progress
-  // As the user scrolls, each detail appears one after another until all details are shown
-  const showDetail1 = scrollProgress >= 0.04; // Ceremony title & tagline
-  const showDetail2 = scrollProgress >= 0.35; // Date & Timing + Calendar button
-  const showDetail3 = scrollProgress >= 0.68; // Venue + Location button
+      // Paced cinematic scroll thresholds: ensures each detail reveals one by one as the guest scrolls
+  const showDetail1 = scrollProgress >= 0.05; // 1. Ceremony title & tagline
+  const showDetail2 = scrollProgress >= 0.38; // 2. Date & Muhurat Time + Calendar button
+  const showDetail3 = scrollProgress >= 0.70; // 3. Venue + Location button
 
   const googleMapsUrl = ceremony?.googleMapsUrl || "https://www.google.com/maps/search/?api=1&query=Sri+Agarwal+Dharamshala+Jharia";
   const calendarUrl = ceremony?.calendarUrl || "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sakshi+%26+Amol+-+Haldi+Ceremony&dates=20270220T093000/20270220T130000&details=Haldi+Ceremony+of+Sakshi+Maheshwari+%26+Amol+Agarwal&location=Sri+Agarwal+Dharamshala,+Jharia";
@@ -54,10 +53,10 @@ export const HaldiCeremonyCard = ({ ceremony, index = 4 }) => {
       id="haldi"
       ref={containerRef}
       className="relative w-full select-none"
-      style={{ height: '160vh' }}
+      style={{ height: '260vh' }}
     >
       {/* ========================================================================= */}
-      {/* 1. STUCK / PINNED VIEWPORT (Stays locked on screen for the entire 160vh)   */}
+      {/* 1. STUCK / PINNED VIEWPORT (Stays locked on screen for the entire 260vh)   */}
       {/* ========================================================================= */}
       <div 
         className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-between py-6 sm:py-8 px-4 text-center select-none"
