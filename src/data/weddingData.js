@@ -156,9 +156,9 @@ export const WEDDING_DATA = {
     },
     {
       id: "baraat",
-      title: "The Grand Baraat",
-      hindiTitle: "शाही बारात एवं तोरण",
-      tagline: "A Royal Procession of Music, Safas & Celebrations",
+      title: "Baraat Agman",
+      hindiTitle: "बारात आगमन एवं स्वागत",
+      tagline: "Royal Dhol Beats, Dancing Baaratis & Grand Welcome",
       date: "Saturday, 20 February 2027",
       time: "05:30 PM Procession Assembly",
       venue: "Sri Agarwal Dharamshala, Jharia",
@@ -169,7 +169,7 @@ export const WEDDING_DATA = {
       description: "Amol mounts the decorated royal chariot led by thunderous brass bands, royal elephants, and dancing friends wearing vibrant safas. At the palace gate, the traditional Toran ritual takes place as the bride's mother welcomes the groom with an auspicious aarti.",
       highlights: ["Royal Procession with Live Brass Band & Dhol", "Traditional Toran Chhuwana Ritual", "Milni & Warm Family Welcome"],
       googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Sri+Agarwal+Dharamshala+Jharia",
-      calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sakshi+%26+Amol+-+The+Grand+Baraat&dates=20270220T173000/20270220T200000&details=The+Grand+Baraat+Procession+of+Sakshi+Maheshwari+%26+Amol+Agarwal&location=Sri+Agarwal+Dharamshala,+Jharia",
+      calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sakshi+%26+Amol+-+Baraat+Agman&dates=20270220T173000/20270220T200000&details=Baraat+Agman+Procession+of+Sakshi+Maheshwari+%26+Amol+Agarwal&location=Sri+Agarwal+Dharamshala,+Jharia",
       caricatureImage: "/baraat_wide.jpg",
       motif: "horse"
     },

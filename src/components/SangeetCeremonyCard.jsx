@@ -43,11 +43,11 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
 
   // Clean luminous text shadow for crisp legibility over the glamorous night ballroom floor
   const textShadowStyle = {
-    textShadow: '0 2px 8px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 0, 0, 0.85), 0 0 32px rgba(245, 215, 127, 0.35)',
+    textShadow: '0 2px 6px rgba(0, 0, 0, 1), 0 0 16px rgba(0, 0, 0, 0.98), 0 0 32px rgba(0, 0, 0, 0.92), 0 0 42px rgba(245, 215, 127, 0.3)',
   };
 
   const goldGlowStyle = {
-    textShadow: '0 2px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 215, 127, 0.6), 0 0 40px rgba(245, 215, 127, 0.3)',
+    textShadow: '0 2px 8px rgba(0, 0, 0, 1), 0 0 18px rgba(0, 0, 0, 0.95), 0 0 32px rgba(245, 215, 127, 0.45)',
   };
 
   return (
@@ -58,18 +58,18 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
     >
       {/* Full-Screen Caricature of Sakshi & Amol Dancing on Sangeet Night */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none">
-        <picture className="w-full h-full">
+        <picture className="block w-full h-full">
           <source srcSet="/sangeet_wide.webp" type="image/webp" />
           <img
             loading="eager"
             decoding="async"
             src="/sangeet_wide.jpg"
             alt="Sakshi & Amol Sangeet Dance Performance"
-            className="w-full h-full object-cover object-center opacity-85 transition-opacity duration-300"
+            className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
           />
         </picture>
-        {/* Subtle royal purple / obsidian ambient gradient for enhanced contrast */}
-        <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#0B0814]/95 via-[#0B0814]/60 to-transparent pointer-events-none" />
+        {/* Subtle bottom ambient gradient behind scroll prompt */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B0814]/85 via-[#0B0814]/35 to-transparent pointer-events-none" />
       </div>
 
       {/* TOP: Auspicious Invocation (Always visible) */}
@@ -96,8 +96,8 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
           }}
         >
           <p 
-            className="font-devanagari text-sm sm:text-base font-bold tracking-[0.16em] mb-0.5"
-            style={{ color: '#F5D77F', ...goldGlowStyle }}
+            className="font-devanagari text-lg sm:text-xl md:text-2xl font-extrabold tracking-[0.16em] mb-1"
+            style={{ color: '#FFE48F', fontWeight: 800, ...goldGlowStyle }}
           >
             ॥ संगीत संध्या ॥
           </p>
@@ -105,9 +105,9 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
             className="font-cormorant font-bold leading-tight"
             style={{ 
               fontFamily: '"Cormorant Garamond", serif', 
-              fontSize: 'clamp(32px, 5.5vw, 44px)',
-              fontWeight: 700,
-              color: '#FFFDF7',
+              fontSize: 'clamp(34px, 5.8vw, 48px)',
+              fontWeight: 800,
+              color: '#FFFFFF',
               margin: 0,
               ...textShadowStyle
             }}
@@ -118,10 +118,11 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
             className="font-cormorant italic text-center leading-snug"
             style={{ 
               fontFamily: '"Cormorant Garamond", serif', 
-              fontSize: 'clamp(15px, 2.8vw, 19px)',
-              color: '#E9D5FF',
-              marginTop: '1px',
-              marginBottom: '4px',
+              fontSize: 'clamp(19px, 3.4vw, 25px)',
+              fontWeight: 800,
+              color: '#F5E6FF',
+              marginTop: '3px',
+              marginBottom: '6px',
               ...textShadowStyle
             }}
           >
@@ -193,9 +194,9 @@ export const SangeetCeremonyCard = ({ ceremony, index = 3 }) => {
             className="font-cormorant font-bold text-center leading-tight m-0"
             style={{ 
               fontFamily: '"Cormorant Garamond", serif', 
-              fontSize: 'clamp(16px, 3vw, 21px)',
-              fontWeight: 700,
-              color: '#FFFDF7',
+              fontSize: 'clamp(19px, 3.4vw, 26px)',
+              fontWeight: 800,
+              color: '#FFFFFF',
               ...textShadowStyle
             }}
           >

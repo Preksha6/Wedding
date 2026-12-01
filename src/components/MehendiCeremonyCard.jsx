@@ -44,9 +44,9 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
   const googleMapsUrl = ceremony?.googleMapsUrl || "https://www.google.com/maps/search/?api=1&query=Sri+Agarwal+Dharamshala+Jharia";
   const calendarUrl = ceremony?.calendarUrl || "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sakshi+%26+Amol+-+Mehendi+Ceremony&dates=20270218T170000/20270218T220000&details=Mehendi+Ceremony+of+Sakshi+Maheshwari+%26+Amol+Agarwal&location=Sri+Agarwal+Dharamshala,+Jharia";
 
-  // Clean shadow style for crisp text legibility directly over the stone courtyard
+  // Clean luminous halo for dark text legibility directly over the full-bleed artwork
   const textShadowStyle = {
-    textShadow: '0 1px 2px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.8)',
+    textShadow: '0 1px 2px rgba(255, 255, 255, 1), 0 0 12px rgba(255, 255, 255, 0.98), 0 0 24px rgba(255, 255, 255, 0.92), 0 0 36px rgba(255, 255, 255, 0.85)',
   };
 
   return (
@@ -57,7 +57,7 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
     >
       {/* Full-Screen Caricature of Sakshi on Swing */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none bg-[#FAF7F0]">
-        <picture className="w-full h-full">
+        <picture className="block w-full h-full">
           <source srcSet="/mehendi_wide.webp" type="image/webp" />
           <img
             loading="eager"
@@ -68,8 +68,8 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
             className="w-full h-full object-cover object-center opacity-80 transition-opacity duration-300"
           />
         </picture>
-        {/* Subtle warm ambient gradient behind lower text area for effortless reading */}
-        <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-[#FAF7F0]/80 via-[#FAF7F0]/40 to-transparent pointer-events-none" />
+        {/* Subtle bottom ambient gradient behind scroll prompt */}
+        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#FAF7F0]/70 via-[#FAF7F0]/20 to-transparent pointer-events-none" />
       </div>
 
       {/* TOP: Auspicious Invocation (Always visible) */}
@@ -96,8 +96,8 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
           }}
         >
           <p 
-            className="font-devanagari text-sm sm:text-base font-bold tracking-[0.16em] mb-0.5"
-            style={{ color: '#1A0407', ...textShadowStyle }}
+            className="font-devanagari text-lg sm:text-xl md:text-2xl font-extrabold tracking-[0.16em] mb-1"
+            style={{ color: '#090103', fontWeight: 800, ...textShadowStyle }}
           >
             ॥ मेहंदी की रात ॥
           </p>
@@ -105,9 +105,9 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
             className="font-cormorant font-bold leading-tight"
             style={{ 
               fontFamily: '"Cormorant Garamond", serif', 
-              fontSize: 'clamp(32px, 5.5vw, 44px)',
+              fontSize: 'clamp(34px, 5.8vw, 48px)',
               fontWeight: 800,
-              color: '#1A0407',
+              color: '#090103',
               margin: 0,
               ...textShadowStyle
             }}
@@ -118,11 +118,11 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
             className="font-cormorant italic text-center leading-snug"
             style={{ 
               fontFamily: '"Cormorant Garamond", serif', 
-              fontSize: 'clamp(15px, 2.8vw, 19px)',
-              fontWeight: 700,
-              color: '#1A0407',
-              marginTop: '1px',
-              marginBottom: '4px',
+              fontSize: 'clamp(19px, 3.4vw, 25px)',
+              fontWeight: 800,
+              color: '#090103',
+              marginTop: '3px',
+              marginBottom: '6px',
               ...textShadowStyle
             }}
           >
@@ -195,9 +195,9 @@ export const MehendiCeremonyCard = ({ ceremony, index = 0 }) => {
             className="font-cormorant font-bold text-center leading-tight m-0"
             style={{ 
               fontFamily: '"Cormorant Garamond", serif', 
-              fontSize: 'clamp(16px, 3vw, 21px)',
+              fontSize: 'clamp(19px, 3.4vw, 26px)',
               fontWeight: 800,
-              color: '#1A0407',
+              color: '#090103',
               ...textShadowStyle
             }}
           >

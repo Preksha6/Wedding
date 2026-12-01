@@ -63,7 +63,7 @@ export const OurStory = () => {
             {/* Inner Frame with Real Couple Photograph */}
             <div className="relative rounded-2xl overflow-hidden border border-[#C6A15B]/40 bg-[#FFF8EE] flex flex-col items-center justify-center p-2">
               <div className="relative w-full h-[320px] sm:h-[370px] rounded-xl overflow-hidden shadow-inner bg-[#FAF7F0] group">
-                <picture className="w-full h-full">
+                <picture className="block w-full h-full">
                   {!customPhotoUrl && <source srcSet="/couple_journey_framed.webp" type="image/webp" />}
                   <img
                     src={customPhotoUrl || "/couple_journey_framed.jpg"}

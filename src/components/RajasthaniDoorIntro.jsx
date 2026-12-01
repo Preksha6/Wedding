@@ -47,7 +47,7 @@ export const RajasthaniDoorIntro = ({ isOpen: controlledIsOpen, onDoorOpened }) 
       {/*    Ensures the palace imagery seamlessly covers 100% of the screen        */}
       {/* ========================================================================= */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
-        <picture className="w-full h-full">
+        <picture className="block w-full h-full">
           <source srcSet="/intro_wide.webp" type="image/webp" />
           <img
             src="/intro_wide.jpg"

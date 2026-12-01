@@ -43,25 +43,26 @@ export function App() {
     };
   }, [isDoorOpen]);
 
-  // Preload all ceremony images in the background so they appear instantly when guests scroll
+  // Preload all ceremony images in the background (only the format the browser supports)
   useEffect(() => {
+    const supportsWebP = (() => {
+      try {
+        return document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp');
+      } catch {
+        return false;
+      }
+    })();
+    const ext = supportsWebP ? 'webp' : 'jpg';
+
     const imagesToPreload = [
-      '/mehendi_wide.webp',
-      '/mehendi_wide.jpg',
-      '/mayera_wide.webp',
-      '/mayera_wide.jpg',
-      '/tilak_wide.webp',
-      '/tilak_wide.jpg',
-      '/sangeet_wide.webp',
-      '/sangeet_wide.jpg',
-      '/haldi_wide.webp',
-      '/haldi_wide.jpg',
-      '/baraat_wide.webp',
-      '/baraat_wide.jpg',
-      '/wedding_wide.webp',
-      '/wedding_wide.jpg',
-      '/couple_journey_framed.webp',
-      '/couple_journey_framed.jpg'
+      `/mehendi_wide.${ext}`,
+      `/mayera_wide.${ext}`,
+      `/tilak_wide.${ext}`,
+      `/sangeet_wide.${ext}`,
+      `/haldi_wide.${ext}`,
+      `/baraat_wide.${ext}`,
+      `/wedding_wide.${ext}`,
+      `/couple_journey_framed.${ext}`
     ];
 
     const preload = () => {

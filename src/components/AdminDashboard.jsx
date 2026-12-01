@@ -13,6 +13,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCeremony, setSelectedCeremony] = useState('all');
   const [downloadNotice, setDownloadNotice] = useState('');
+  const [csvFallback, setCsvFallback] = useState(null);
 
   const DEFAULT_GOOGLE_SHEET_VIEW_URL = 'https://docs.google.com/spreadsheets/d/1itZvjeMtjEu4DInAeg3mGBTwqSR8REMTYJF6mzTgKF4/edit?usp=sharing';
   const googleSheetViewUrl = import.meta.env.VITE_GOOGLE_SHEETS_VIEW_URL || DEFAULT_GOOGLE_SHEET_VIEW_URL;
@@ -72,140 +73,163 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
   // Filtered List
   const filteredResponses = responses.filter((item) => {
-    const name = item.fullName || item.full_name || '';
-    const phone = item.mobile || '';
+    const name = String(item.fullName ?? item.full_name ?? '');
+    const phone = String(item.mobile ?? '');
     const matchesSearch = name.toLowerCase().includes(searchQuery.toLowerCase()) || phone.includes(searchQuery);
 
     if (!matchesSearch) return false;
 
     if (selectedCeremony === 'all') return true;
 
-    const ceremonies = item.ceremonies || [];
+    const ceremonies = Array.isArray(item.ceremonies) ? item.ceremonies : [];
     return ceremonies.includes(selectedCeremony);
   });
 
-  // Export to CSV Function with multi-tier resilience for desktop & mobile
-  const handleExportCSV = (e) => {
+  // Safe CSV cell escaping for strings, numbers, null/undefined
+  const csvCell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+
+  const formatExportDate = (value) => {
+    if (!value) return new Date().toLocaleDateString();
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) return parsed.toLocaleDateString();
+    return String(value);
+  };
+
+  // Export to CSV Function with resilient download support for desktop & mobile
+  const handleExportCSV = async (e) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
 
-    const fileName = `Sakshi_Amol_Wedding_RSVP_Roster_${new Date().toISOString().slice(0, 10)}.csv`;
-    const ceremoniesList = WEDDING_DATA.ceremonies || [];
-    
-    // Dedicated column headers for each ceremony
-    const ceremonyHeaders = ceremoniesList.map((c) => `"${c.title}"`);
-
-    const headers = [
-      'Full Name',
-      'Mobile',
-      'Overall Status',
-      'Guest Count',
-      ...ceremonyHeaders,
-      'Blessings',
-      'Date Submitted'
-    ];
-
-    const rows = responses.length > 0
-      ? responses.map((r) => {
-          const isAccepted = r.attending === 'accepted';
-          const guestCeremonies = Array.isArray(r.ceremonies) ? r.ceremonies : [];
-
-          // Check attendance for each individual ceremony
-          const ceremonyStatusCols = ceremoniesList.map((c) => {
-            const isAttendingThis = isAccepted && guestCeremonies.includes(c.id);
-            return isAttendingThis ? '"Attending"' : '"Not Attending"';
-          });
-
-          return [
-            `"${(r.fullName || r.full_name || '').replace(/"/g, '""')}"`,
-            `"${(r.mobile || '').replace(/"/g, '""')}"`,
-            `"${isAccepted ? 'Accepted' : 'Declined'}"`,
-            isAccepted ? (r.guestCount ?? r.guest_count ?? 1) : 0,
-            ...ceremonyStatusCols,
-            `"${(r.blessings || '').replace(/"/g, '""')}"`,
-            `"${new Date(r.created_at || Date.now()).toLocaleDateString()}"`,
-          ];
-        })
-      : [
-          [
-            '"(No guest responses recorded yet)"',
-            '""',
-            '""',
-            0,
-            ...ceremoniesList.map(() => '""'),
-            '""',
-            `"${new Date().toLocaleDateString()}"`
-          ]
-        ];
-
-    // \uFEFF Byte Order Mark ensures Microsoft Excel & Google Sheets correctly decode UTF-8 characters
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\r\n');
-
-    // Google Sheets direct server-side export URL (guaranteed native download on iOS & Android)
-    const targetUrl = googleSheetViewUrl || DEFAULT_GOOGLE_SHEET_VIEW_URL;
-    const sheetIdMatch = targetUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
-    const googleCsvUrl = sheetIdMatch ? `https://docs.google.com/spreadsheets/d/${sheetIdMatch[1]}/export?format=csv` : null;
-
-    let downloadInitiated = false;
-
-    // Method 1: Client-side Blob download with extended 60-second URL retention
     try {
+      const fileName = `Sakshi_Amol_Wedding_RSVP_Roster_${new Date().toISOString().slice(0, 10)}.csv`;
+      const ceremoniesList = WEDDING_DATA.ceremonies || [];
+
+      // Dedicated column headers for each ceremony
+      const ceremonyHeaders = ceremoniesList.map((c) => csvCell(c.title));
+
+      const headers = [
+        'Full Name',
+        'Mobile',
+        'Overall Status',
+        'Guest Count',
+        ...ceremonyHeaders,
+        'Blessings',
+        'Date Submitted'
+      ];
+
+      const rows = responses.length > 0
+        ? responses.map((r) => {
+            const isAccepted = r.attending === 'accepted';
+            const guestCeremonies = Array.isArray(r.ceremonies) ? r.ceremonies : [];
+
+            // Check attendance for each individual ceremony
+            const ceremonyStatusCols = ceremoniesList.map((c) => {
+              const isAttendingThis = isAccepted && guestCeremonies.includes(c.id);
+              return csvCell(isAttendingThis ? 'Attending' : 'Not Attending');
+            });
+
+            return [
+              csvCell(r.fullName ?? r.full_name ?? ''),
+              csvCell(r.mobile ?? ''),
+              csvCell(isAccepted ? 'Accepted' : 'Declined'),
+              isAccepted ? (Number(r.guestCount ?? r.guest_count) || 1) : 0,
+              ...ceremonyStatusCols,
+              csvCell(r.blessings ?? ''),
+              csvCell(formatExportDate(r.created_at)),
+            ];
+          })
+        : [
+            [
+              csvCell('(No guest responses recorded yet)'),
+              csvCell(''),
+              csvCell(''),
+              0,
+              ...ceremoniesList.map(() => csvCell('')),
+              csvCell(''),
+              csvCell(new Date().toLocaleDateString())
+            ]
+          ];
+
+      // \uFEFF Byte Order Mark ensures Microsoft Excel & Google Sheets correctly decode UTF-8 characters
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((row) => row.join(','))].join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const blobUrl = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.setAttribute('download', fileName);
-      link.setAttribute('target', '_blank');
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      downloadInitiated = true;
 
-      // Keep blob URL alive for 60 seconds so mobile Safari / Chrome don't abort before downloading
-      setTimeout(() => {
-        try { document.body.removeChild(link); } catch (err) {}
-        try { URL.revokeObjectURL(blobUrl); } catch (err) {}
-      }, 60000);
-    } catch (blobErr) {
-      console.warn('Blob export failed, trying fallback:', blobErr);
-    }
+      let downloaded = false;
 
-    // Method 2: If on mobile phone or client Blob was blocked, open Google's direct CSV export
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-    if ((isMobile || !downloadInitiated) && googleCsvUrl) {
-      try {
-        const win = window.open(googleCsvUrl, '_blank');
-        if (!win || win.closed || typeof win.closed === 'undefined') {
-          window.location.href = googleCsvUrl;
+      // Method 1: Legacy Edge/IE support
+      if (typeof window.navigator?.msSaveOrOpenBlob === 'function') {
+        window.navigator.msSaveOrOpenBlob(blob, fileName);
+        downloaded = true;
+      }
+
+      // Method 2: Standard Blob download (without target="_blank" so browsers don't block or open blank tabs)
+      if (!downloaded && typeof URL?.createObjectURL === 'function') {
+        try {
+          const blobUrl = URL.createObjectURL(blob);
+          setCsvFallback({ url: blobUrl, name: fileName });
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = fileName;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          downloaded = true;
+
+          setTimeout(() => {
+            try { document.body.removeChild(link); } catch (_) {}
+            try { URL.revokeObjectURL(blobUrl); } catch (_) {}
+            setCsvFallback((prev) => (prev?.url === blobUrl ? null : prev));
+          }, 60000);
+        } catch (blobErr) {
+          console.warn('Blob export failed, trying fallback:', blobErr);
         }
-        downloadInitiated = true;
-      } catch (e) {
-        window.location.href = googleCsvUrl;
       }
-    }
 
-    // Method 3: Data URI fallback for webviews where Blob and Google export are both blocked
-    if (!downloadInitiated) {
-      try {
-        const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
-        const link = document.createElement('a');
-        link.setAttribute('href', encodedUri);
-        link.setAttribute('download', fileName);
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        setTimeout(() => {
-          try { document.body.removeChild(link); } catch (e) {}
-        }, 1000);
-      } catch (uriErr) {
-        console.warn('Data URI export failed:', uriErr);
+      // Method 3: Data URI fallback if Blob URL failed
+      if (!downloaded) {
+        try {
+          const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
+          const link = document.createElement('a');
+          link.href = encodedUri;
+          link.download = fileName;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          downloaded = true;
+          setTimeout(() => {
+            try { document.body.removeChild(link); } catch (_) {}
+          }, 1000);
+        } catch (uriErr) {
+          console.warn('Data URI export failed:', uriErr);
+        }
       }
-    }
 
-    setDownloadNotice(responses.length > 0 ? 'CSV downloaded successfully!' : 'Downloaded template CSV roster.');
-    setTimeout(() => setDownloadNotice(''), 3500);
+      // Method 4: Mobile Web Share API fallback if direct downloads are unsupported (e.g. in-app webviews)
+      if (!downloaded && navigator.share && typeof File === 'function') {
+        try {
+          const file = new File([csvContent], fileName, { type: 'text/csv' });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: fileName });
+            downloaded = true;
+          }
+        } catch (shareErr) {
+          console.warn('Share fallback failed:', shareErr);
+        }
+      }
+
+      setDownloadNotice(
+        downloaded
+          ? (responses.length > 0 ? 'CSV downloaded successfully!' : 'Downloaded template CSV roster.')
+          : 'Unable to auto-download CSV in this browser.'
+      );
+      setTimeout(() => setDownloadNotice(''), 3500);
+    } catch (err) {
+      console.error('CSV export error:', err);
+      setDownloadNotice('Failed to export CSV. Please try again.');
+      setTimeout(() => setDownloadNotice(''), 4000);
+    }
   };
 
   if (!isOpen) return null;
@@ -266,7 +290,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
           /* AUTHENTICATED DASHBOARD */
           <div className="flex-1 flex flex-col overflow-y-auto sm:overflow-hidden pr-0.5">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 sm:pb-6 border-b border-[#C6A15B]/30">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 sm:pb-6 pr-10 sm:pr-12 border-b border-[#C6A15B]/30">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-[10px] sm:text-xs font-serif uppercase tracking-widest text-[#F5D77F] font-bold">
@@ -316,8 +340,17 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
             {downloadNotice && (
               <div className="pt-2 text-right">
-                <span className="inline-block text-[11px] font-serif text-emerald-300 bg-emerald-950/90 border border-emerald-500/60 px-3 py-1 rounded-full animate-pulse shadow-md">
-                  ✓ {downloadNotice}
+                <span className="inline-flex items-center gap-2 text-[11px] font-serif text-emerald-300 bg-emerald-950/90 border border-emerald-500/60 px-3 py-1 rounded-full shadow-md">
+                  <span>✓ {downloadNotice}</span>
+                  {csvFallback && (
+                    <a
+                      href={csvFallback.url}
+                      download={csvFallback.name}
+                      className="underline text-[#F5D77F] hover:text-white"
+                    >
+                      Save file
+                    </a>
+                  )}
                 </span>
               </div>
             )}
@@ -403,15 +436,15 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                 <>
                   {/* MOBILE VIEW (< 768px): BEAUTIFUL SCROLLABLE GUEST CARDS */}
                   <div className="block md:hidden space-y-2.5">
-                    {filteredResponses.map((item) => {
+                    {filteredResponses.map((item, idx) => {
                       const isAccepted = item.attending === 'accepted';
-                      const ceremoniesList = item.ceremonies || [];
-                      const guestName = item.fullName || item.full_name || 'Guest';
-                      const guestCount = isAccepted ? (item.guestCount ?? item.guest_count ?? 1) : 0;
+                      const ceremoniesList = Array.isArray(item.ceremonies) ? item.ceremonies : [];
+                      const guestName = String(item.fullName ?? item.full_name ?? 'Guest');
+                      const guestCount = isAccepted ? (Number(item.guestCount ?? item.guest_count) || 1) : 0;
 
                       return (
                         <div 
-                          key={item.id || item.mobile || Math.random()} 
+                          key={item.id || item.mobile || idx} 
                           className="p-3.5 rounded-xl bg-black/60 border border-[#C6A15B]/40 text-left space-y-2 shadow-sm"
                         >
                           {/* Name & Attendance Status */}
@@ -484,12 +517,12 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-white/10 text-white/90">
-                        {filteredResponses.map((item) => {
+                        {filteredResponses.map((item, idx) => {
                           const isAccepted = item.attending === 'accepted';
-                          const ceremoniesList = item.ceremonies || [];
+                          const ceremoniesList = Array.isArray(item.ceremonies) ? item.ceremonies : [];
 
                           return (
-                            <tr key={item.id} className="hover:bg-white/5 transition-colors">
+                            <tr key={item.id || item.mobile || idx} className="hover:bg-white/5 transition-colors">
                               <td className="py-3 px-4 font-bold text-white">
                                 {item.fullName || item.full_name}
                               </td>
